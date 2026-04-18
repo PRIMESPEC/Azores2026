@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Azores Trip">
+<title>São Miguel — Family Trip Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #1a3a4a;
+    --ocean-mid: #2a5568;
+    --teal: #2d9b8a;
+    --teal-light: #3dbba8;
+    --sand: #f5f0e8;
+    --sand-dark: #e8e0d0;
+    --cream: #fdfaf5;
+    --text: #1a2a2a;
+    --text-soft: #4a6068;
+    --text-muted: #7a9098;
+    --gold: #c9973a;
+    --gold-light: #e8b84b;
+    --coral: #d4614a;
+    --green: #2d7a55;
+    --purple: #6b4c8a;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 20px rgba(26,58,74,0.12);
+    --shadow-lg: 0 8px 40px rgba(26,58,74,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .app-header {
+    background: var(--ocean);
+    padding: 52px 20px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(45,155,138,0.15);
+    pointer-events: none;
+  }
+  .app-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 30%;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(201,151,58,0.1);
+    pointer-events: none;
+  }
+  .header-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 6px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+  }
+  .header-dates {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+  }
+  .header-dates span { color: var(--gold-light); font-weight: 500; }
+
+  /* TAB BAR */
+  .tab-bar {
+    background: var(--ocean);
+    padding: 0 12px 12px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(26,58,74,0.3);
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: rgba(255,255,255,0.55);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(45,155,138,0.4);
+  }
+  .tab-btn:active { transform: scale(0.96); }
+
+  /* CONTENT */
+  .tab-content { display: none; padding: 20px 16px 100px; }
+  .tab-content.active { display: block; }
+
+  /* WEATHER BANNER */
+  .weather-banner {
+    background: linear-gradient(135deg, var(--ocean) 0%, var(--ocean-mid) 100%);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .weather-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .weather-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal-light); margin-bottom: 3px; font-weight: 500; }
+  .weather-text { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.5; }
+
+  /* META PILLS */
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .meta-pill {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--sand-dark);
+    color: var(--text-soft);
+    background: #fff;
+    font-weight: 500;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ocean);
+    margin-bottom: 4px;
+    margin-top: 24px;
+  }
+  .section-title:first-of-type { margin-top: 0; }
+  .section-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+
+  /* STOP CARDS */
+  .stop-card {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--sand-dark);
+    padding: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(26,58,74,0.05);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .stop-card:active { box-shadow: var(--shadow); }
+
+  .stop-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .num-teal { background: #e0f5f2; color: var(--teal); }
+  .num-gold { background: #fdf3e0; color: var(--gold); }
+  .num-coral { background: #fdecea; color: var(--coral); }
+  .num-green { background: #e0f0e8; color: var(--green); }
+  .num-purple { background: #ede8f5; color: var(--purple); }
+  .num-ocean { background: #e0ecf5; color: var(--ocean); }
+
+  .stop-body { flex: 1; min-width: 0; }
+  .stop-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; line-height: 1.3; }
+  .stop-desc { font-size: 12px; color: var(--text-soft); line-height: 1.6; }
+  .stop-detail { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--sand-dark); font-size: 12px; color: var(--text-soft); line-height: 1.6; }
+  .stop-card.open .stop-detail { display: block; }
+  .stop-chevron { font-size: 10px; color: var(--text-muted); flex-shrink: 0; margin-top: 8px; transition: transform 0.2s; }
+  .stop-card.open .stop-chevron { transform: rotate(180deg); }
+
+  /* BADGES */
+  .badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .badge {
+    font-size: 10px; font-weight: 500;
+    padding: 3px 8px; border-radius: 20px;
+    line-height: 1.4;
+  }
+  .badge-active { background: #e0f0e8; color: var(--green); }
+  .badge-seniors { background: #fdf3e0; color: var(--gold); }
+  .badge-all { background: #e0f5f2; color: var(--teal); }
+  .badge-book { background: #fdecea; color: var(--coral); }
+  .badge-info { background: #e0ecf5; color: var(--ocean); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px dashed var(--sand-dark); margin: 20px 0; }
+
+  /* TIP BOX */
+  .tip-box {
+    background: #fff;
+    border-left: 3px solid var(--teal);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+  .tip-box strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* BOOKING CARD */
+  .book-card {
+    background: linear-gradient(135deg, #fdecea 0%, #fdf3e0 100%);
+    border: 1px solid #f5d5c0;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .book-card-title { font-size: 13px; font-weight: 500; color: var(--coral); margin-bottom: 4px; }
+  .book-card-text { font-size: 12px; color: var(--text-soft); line-height: 1.5; }
+
+  /* GUIDE CARD */
+  .guide-card {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--sand-dark);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(26,58,74,0.05);
+  }
+  .guide-star { color: var(--gold); font-size: 12px; margin-bottom: 4px; }
+  .guide-name { font-size: 14px; font-weight: 500; color: var(--ocean); margin-bottom: 4px; }
+  .guide-text { font-size: 12px; color: var(--text-soft); line-height: 1.5; }
+  .guide-url { font-size: 11px; color: var(--teal); margin-top: 5px; font-weight: 500; }
+
+  /* HIKE STAT ROW */
+  .hike-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .hike-stat {
+    background: #fff;
+    border: 1px solid var(--sand-dark);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    text-align: center;
+  }
+  .hike-stat-val { font-size: 16px; font-weight: 600; color: var(--ocean); }
+  .hike-stat-label { font-size: 10px; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* PACK LIST */
+  .pack-list { list-style: none; }
+  .pack-list li {
+    font-size: 13px;
+    color: var(--text-soft);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--sand-dark);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+  }
+  .pack-list li:last-child { border-bottom: none; }
+  .pack-list li::before {
+    content: '✓';
+    color: var(--teal);
+    font-weight: 600;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* HOME BASE CARD */
+  .home-card {
+    background: var(--ocean);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  .home-card-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-light); margin-bottom: 4px; }
+  .home-card-name { font-family: 'Playfair Display', serif; font-size: 17px; margin-bottom: 4px; }
+  .home-card-addr { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+  /* PODCAST SECTION */
+  .podcast-card {
+    background: linear-gradient(135deg, var(--ocean) 0%, #1a4a5a 100%);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .podcast-icon { font-size: 36px; margin-bottom: 10px; }
+  .podcast-title { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; margin-bottom: 6px; }
+  .podcast-sub { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+  /* BOTTOM NAV HINT */
+  .scroll-hint {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  /* DAY LABEL */
+  .day-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+    padding: 3px 10px;
+    background: #e0f5f2;
+    border-radius: 20px;
+  }
+
+  @media (min-width: 480px) {
+    .tab-content { padding: 24px 20px 100px; max-width: 600px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="header-label">Family Trip Planner</div>
+  <div class="header-title">São Miguel, Azores</div>
+  <div class="header-sub">Stories with Vavo — June 2026</div>
+  <div class="header-dates">📅 <span>Jun 6 → Jun 13, 2026</span> · 7 nights · Rabo de Peixe</div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('home')">Home</button>
+  <button class="tab-btn" onclick="showTab('west')">🌋 West</button>
+  <button class="tab-btn" onclick="showTab('rabo')">🎣 Local</button>
+  <button class="tab-btn" onclick="showTab('pdl')">🏙️ Ponta Delgada</button>
+  <button class="tab-btn" onclick="showTab('furnas')">♨️ Furnas</button>
+  <button class="tab-btn" onclick="showTab('ne')">🌿 Northeast</button>
+  <button class="tab-btn" onclick="showTab('hike')">🥾 Hike Day</button>
+  <button class="tab-btn" onclick="showTab('tips')">📋 Tips</button>
+</div>
+
+<!-- HOME TAB -->
+<div id="tab-home" class="tab-content active">
+  <div class="home-card">
+    <div class="home-card-label">Your Base</div>
+    <div class="home-card-name">Canadá dos Mingachos 3</div>
+    <div class="home-card-addr">Rabo de Peixe, 9600-165 São Miguel, Azores</div>
+  </div>
+
+  <div class="tip-box">
+    <strong>Weather Strategy</strong>
+    Check spotazores.com every morning for live webcams at all major viewpoints. Swap itineraries freely — the island rewards flexibility. West Side needs the clearest skies. Furnas and Local days work in any weather.
+  </div>
+
+  <div class="section-title">Your 7 Nights</div>
+  <div class="section-sub">Mix & match based on weather and energy</div>
+
+  <div class="stop-card">
+    <div class="stop-num num-gold">Sat</div>
+    <div class="stop-body">
+      <div class="stop-name">June 6 — Arrival Day</div>
+      <div class="stop-desc">Land, collect minivan, stop at Mercado da Graça in Ponta Delgada on the way (closes 2 PM Saturdays). Settle into the house.</div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card">
+    <div class="stop-num num-teal">Sun</div>
+    <div class="stop-body">
+      <div class="stop-name">June 7 — Furnas or West Side</div>
+      <div class="stop-desc">First full day. Restaurants open for Sunday lunch. Avoid shopping. Day trips ideal.</div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card">
+    <div class="stop-num num-teal">Mon</div>
+    <div class="stop-body">
+      <div class="stop-name">June 8 — Flexible</div>
+      <div class="stop-desc">Note: June 10 is Portugal National Day — tourist sites open, some local shops closed.</div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card">
+    <div class="stop-num num-green">—</div>
+    <div class="stop-body">
+      <div class="stop-name">Hike Half-Day</div>
+      <div class="stop-desc">Pick a calm morning — Phil, wife & daughter do the Janela do Inferno hike while Mom & friend rest at home.</div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card">
+    <div class="stop-num num-coral">Sat</div>
+    <div class="stop-body">
+      <div class="stop-name">June 13 — Departure</div>
+      <div class="stop-desc">Last morning. Pack, return minivan, head to airport.</div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-title">The Five of You</div>
+  <div class="section-sub">Every itinerary planned around this group</div>
+
+  <div class="stop-card">
+    <div class="stop-num num-teal">👨</div>
+    <div class="stop-body">
+      <div class="stop-name">Phil (host) + Wife, 53</div>
+      <div class="stop-desc">Main drivers and planners. Up for everything.</div>
+    </div>
+  </div>
+  <div class="stop-card">
+    <div class="stop-num num-green">👩</div>
+    <div class="stop-body">
+      <div class="stop-name">Daughter, 25</div>
+      <div class="stop-desc">The adventurer. Hikes, canyoning, kayaking — she'll want the active option every time.</div>
+    </div>
+  </div>
+  <div class="stop-card">
+    <div class="stop-num num-gold">👵</div>
+    <div class="stop-body">
+      <div class="stop-name">Mom (Vavo), 86</div>
+      <div class="stop-desc">The heart of the trip. Every stop planned with drop-off points and accessible paths.</div>
+    </div>
+  </div>
+  <div class="stop-card">
+    <div class="stop-num num-ocean">👵</div>
+    <div class="stop-body">
+      <div class="stop-name">Mom's Friend, 85</div>
+      <div class="stop-desc">Limited walking. All itineraries include flat, car-friendly options for her.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WEST SIDE TAB -->
+<div id="tab-west" class="tab-content">
+  <div class="weather-banner">
+    <div class="weather-icon">☀️</div>
+    <div>
+      <div class="weather-label">Best weather condition</div>
+      <div class="weather-text">Clear or partly cloudy. The crater views disappear in fog — always check spotazores.com before committing to this day.</div>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-pill">Full day</div>
+    <div class="meta-pill">~90 km round trip</div>
+    <div class="meta-pill">40 min from base</div>
+    <div class="meta-pill">Mostly driving + short walks</div>
+  </div>
+
+  <div class="day-label">Morning — Crater Approach</div>
+  <div class="section-title">Vista do Rei & Boca do Inferno</div>
+  <div class="section-sub">Depart 9:00 AM</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">1</div>
+    <div class="stop-body">
+      <div class="stop-name">Miradouro da Boca do Inferno</div>
+      <div class="stop-desc">360° crater panorama — arguably the best viewpoint on the island.</div>
+      <div class="stop-detail">Two lagoons visible plus Atlantic horizon. Park and walk 2 minutes. No barrier. All ages, completely accessible from the car park.</div>
+      <div class="badge-row"><span class="badge badge-all">All ages</span><span class="badge badge-seniors">2 min from parking</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">2</div>
+    <div class="stop-body">
+      <div class="stop-name">Vista do Rei — King's View</div>
+      <div class="stop-desc">The iconic twin-lake shot. Strict 20-min parking limit — go early.</div>
+      <div class="stop-detail">Food truck (Food & Friends) right beside the car park. If fogged in, wait 10–15 minutes — it often clears. This is the postcard of the Azores.</div>
+      <div class="badge-row"><span class="badge badge-all">All ages</span><span class="badge badge-book">20-min parking limit</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">3</div>
+    <div class="stop-body">
+      <div class="stop-name">Descent to Sete Cidades Village</div>
+      <div class="stop-desc">Drive slowly down, stopping at Cerrado das Freiras for the bridge shot.</div>
+      <div class="stop-detail">The village feels frozen in the 1950s. Charming, quiet, and surrounded by the crater walls on all sides. Stop at the bridge between the two lakes for photos.</div>
+      <div class="badge-row"><span class="badge badge-all">Easy village walk</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+  <div class="day-label">Midday — Lake & Lunch</div>
+  <div class="section-title">Lakeside Split</div>
+  <div class="section-sub">11:30 AM – 2:00 PM</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-gold">4</div>
+    <div class="stop-body">
+      <div class="stop-name">Split activity at the lake</div>
+      <div class="stop-desc">Active group kayaks or SUPs. Seniors relax at café by the lake.</div>
+      <div class="stop-detail">Good kayak and SUP rental outfitters right at the lakeside. Nossa Senhora das Vitórias Neo-Gothic church is nearby and completely flat — perfect for the ladies while younger members get on the water.</div>
+      <div class="badge-row"><span class="badge badge-active">Kayak/SUP for daughter</span><span class="badge badge-seniors">Café & church for seniors</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-gold">5</div>
+    <div class="stop-body">
+      <div class="stop-name">Lunch in Sete Cidades village</div>
+      <div class="stop-desc">Local restaurants — grilled fish, regional stew. Book ahead for noon.</div>
+      <div class="stop-detail">Portions are generous. The village has a few options — book at least the day before as it fills up around noon in June.</div>
+      <div class="badge-row"><span class="badge badge-book">Reserve ahead</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+  <div class="day-label">Afternoon — Western Coast</div>
+  <div class="section-title">Mosteiros & Ferraria</div>
+  <div class="section-sub">2:30 PM onward</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-coral">6</div>
+    <div class="stop-body">
+      <div class="stop-name">Mosteiros coastal village</div>
+      <div class="stop-desc">Dramatic black lava rocks meeting the sea. Short flat coastal walk.</div>
+      <div class="stop-detail">Drive north to the west coast. Stunning at any time of day — even better at sunset. The sea wall walk is flat and accessible for everyone.</div>
+      <div class="badge-row"><span class="badge badge-all">Flat coastal path</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-coral">7</div>
+    <div class="stop-body">
+      <div class="stop-name">Ponta da Ferraria ocean thermal pools</div>
+      <div class="stop-desc">Volcanic hot springs meet the Atlantic — low tide only.</div>
+      <div class="stop-detail">Check tide tables before going. Accessible only at low tide when warm volcanic water mixes with the ocean. Uneven volcanic rocks — active group only. Mom and friend enjoy the scenic clifftop viewpoint above.</div>
+      <div class="badge-row"><span class="badge badge-active">Active group only</span><span class="badge badge-seniors">Clifftop viewpoint for seniors</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-ocean">8</div>
+    <div class="stop-body">
+      <div class="stop-name">Lagoa do Fogo viewpoint (en route home)</div>
+      <div class="stop-desc">Turquoise crater lake — brief stop at the roadside viewpoint.</div>
+      <div class="stop-detail">The road crests over Lagoa do Fogo on the drive east. Pull over for 5 minutes to take in the view — no hiking needed. Back home by 6:30 PM.</div>
+      <div class="badge-row"><span class="badge badge-all">5-min roadside stop</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+</div>
+
+<!-- RABO & RIBEIRA TAB -->
+<div id="tab-rabo" class="tab-content">
+  <div class="weather-banner">
+    <div class="weather-icon">🌦️</div>
+    <div>
+      <div class="weather-label">Best weather condition</div>
+      <div class="weather-text">Any — this is your best rainy-day or rest-day option. Everything is close to home and sheltered.</div>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-pill">Half to full day</div>
+    <div class="meta-pill">~30 km total</div>
+    <div class="meta-pill">Mostly flat</div>
+  </div>
+
+  <div class="day-label">Morning — Local & Ribeira Grande</div>
+  <div class="section-title">Port & Town</div>
+  <div class="section-sub">9:00 AM</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">1</div>
+    <div class="stop-body">
+      <div class="stop-name">Rabo de Peixe fishing port</div>
+      <div class="stop-desc">The largest fishing port in the Azores. Watch the morning activity.</div>
+      <div class="stop-detail">Boats, fish crates, working fishermen mending nets. No tour needed — just walk the harbour wall and soak it in. Completely flat, extremely local. Your doorstep.</div>
+      <div class="badge-row"><span class="badge badge-all">Flat, free, very authentic</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">2</div>
+    <div class="stop-body">
+      <div class="stop-name">Ribeira Grande town centre</div>
+      <div class="stop-desc">Twin bridges, clock-tower city hall, 16th-century church.</div>
+      <div class="stop-detail">15 minutes east. Drive between spots — no need to walk far. The Praça da Câmara Municipal and river bridges are the highlights. Drop seniors right at each stop.</div>
+      <div class="badge-row"><span class="badge badge-all">Car-friendly drop-off points</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-ocean">3</div>
+    <div class="stop-body">
+      <div class="stop-name">Museu Casa do Arcano</div>
+      <div class="stop-desc">3,900 miniature biblical figurines built over a lifetime by a local nun.</div>
+      <div class="stop-detail">Genuinely unusual and impressive. Completely indoor, no walking challenges. One of the most unusual small museums in the Azores.</div>
+      <div class="badge-row"><span class="badge badge-all">Indoor, barrier-free</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+  <div class="day-label">Midday — Tea & Lunch</div>
+  <div class="section-title">Gorreana Tea Plantation</div>
+  <div class="section-sub">11:00 AM – 1:30 PM</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-green">4</div>
+    <div class="stop-body">
+      <div class="stop-name">Gorreana Tea Plantation</div>
+      <div class="stop-desc">Europe's oldest working tea plantation (1883). Free entry, tour, and tasting.</div>
+      <div class="stop-detail">Terraced fields on the hillside are gorgeous. Flat pathways around the factory — accessible for everyone. Daughter can walk the plantation trail (~30 min) while seniors enjoy the café and tasting room. Free tour runs on the hour.</div>
+      <div class="badge-row"><span class="badge badge-all">Factory flat & accessible</span><span class="badge badge-active">Plantation trail for daughter</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+  <div class="day-label">Afternoon — Hot Springs & Beach</div>
+  <div class="section-title">Caldeira Velha & Santa Bárbara</div>
+  <div class="section-sub">2:00 PM onward</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-coral">5</div>
+    <div class="stop-body">
+      <div class="stop-name">Caldeira Velha hot springs</div>
+      <div class="stop-desc">Rainforest thermal pools on the slope of Fogo volcano. Book ahead!</div>
+      <div class="stop-detail">Timed entry — 90 min slots, max 100 people. Paved entrance accessible for limited mobility. Inner trail has some uneven cobbles. Bring dark swimwear (iron water stains). Seniors can visit the Environmental Interpretation Centre if soaking is too much — free to enter. €10/adult for full pool access.</div>
+      <div class="badge-row"><span class="badge badge-book">Pre-book: caldeiravelhatickets.com</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">6</div>
+    <div class="stop-body">
+      <div class="stop-name">Areal de Santa Bárbara beach</div>
+      <div class="stop-desc">Stunning 1.2 km north-coast surf beach with café on site.</div>
+      <div class="stop-detail">Watch the waves even if not swimming. International surf competitions are held here. Flat beach access, café and restaurant right on the beach.</div>
+      <div class="badge-row"><span class="badge badge-all">Beach café for everyone</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+</div>
+
+<!-- PONTA DELGADA TAB -->
+<div id="tab-pdl" class="tab-content">
+  <div class="weather-banner">
+    <div class="weather-icon">🌧️</div>
+    <div>
+      <div class="weather-label">Best weather condition</div>
+      <div class="weather-text">Any — great rainy-day or windy fallback. Go Saturday morning for the market (closes 2 PM). Closed Sundays.</div>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-pill">Full day</div>
+    <div class="meta-pill">~30 km from base</div>
+    <div class="meta-pill">Move van between clusters</div>
+  </div>
+
+  <div class="tip-box">
+    <strong>Key tip for your group</strong>
+    Park strategically — one spot near the market, move to the marina for lunch, then a third spot for the afternoon gardens. Drop Mom and her friend at each entrance. No need to walk the whole city.
+  </div>
+
+  <div class="day-label">Morning — Market & Historic Centre</div>
+  <div class="section-title">Mercado & Waterfront</div>
+  <div class="section-sub">Arrive by 8:30 AM — Saturdays only</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-gold">1</div>
+    <div class="stop-body">
+      <div class="stop-name">Mercado da Graça</div>
+      <div class="stop-desc">Fresh pineapple, local cheese, fish, flowers, honey. The real deal.</div>
+      <div class="stop-detail">Go before 10 AM for best selection. Currently in the underground car park while the historic hall is renovated. 30–45 min to walk through. Cash preferred. The Azorean pineapple here is genuinely extraordinary — don't skip it.</div>
+      <div class="badge-row"><span class="badge badge-all">Flat, indoor</span><span class="badge badge-book">Saturday only — closes 2 PM</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">2</div>
+    <div class="stop-body">
+      <div class="stop-name">Portas da Cidade & waterfront promenade</div>
+      <div class="stop-desc">Famous triple-arched city gates at the marina. Wide, flat, beautiful.</div>
+      <div class="stop-detail">Black-and-white mosaic promenade — one of the most photogenic walks in the Azores. Completely flat and wide. Cafés along the way for a coffee break. Perfect for all members of the group.</div>
+      <div class="badge-row"><span class="badge badge-all">Flat, barrier-free</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-ocean">3</div>
+    <div class="stop-body">
+      <div class="stop-name">Donation-based walking tour</div>
+      <div class="stop-desc">Led by a local historian — the best way to understand the city.</div>
+      <div class="stop-detail">3-hour tour departing from the city centre. Ask at the tourist office for current schedule. Multiple reviewers say this elevated their whole experience of Ponta Delgada. The stories behind the landmarks make everything come alive.</div>
+      <div class="badge-row"><span class="badge badge-info">Ask at tourist office for times</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+  <div class="day-label">Midday — Marina Lunch</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-gold">4</div>
+    <div class="stop-body">
+      <div class="stop-name">Lunch at the marina</div>
+      <div class="stop-desc">Portas do Mar area — excellent seafood right on the waterfront.</div>
+      <div class="stop-detail">Drive or walk from the market (~12 min on foot, 3 min by car). Drop seniors at the marina entrance. Several restaurants to choose from — fresh tuna, grilled limpets, and the famous Azorean steak are the must-orders.</div>
+      <div class="badge-row"><span class="badge badge-all">Drop-off friendly, flat access</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+  <div class="day-label">Afternoon — Pineapples & Gardens</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-green">5</div>
+    <div class="stop-body">
+      <div class="stop-name">Arruda Pineapple Plantation</div>
+      <div class="stop-desc">Free guided greenhouse tours. Azorean pineapples growing under glass.</div>
+      <div class="stop-detail">A genuinely curious and unique experience. Drive there (10 min west of city centre), plenty of parking. Completely indoor and flat. Gift shop has excellent pineapple liqueur.</div>
+      <div class="badge-row"><span class="badge badge-all">Indoor, flat, free</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">6</div>
+    <div class="stop-body">
+      <div class="stop-name">Jardim António Borges</div>
+      <div class="stop-desc">Free public botanical garden — the locals' favourite. Ponds, grottos, Azorean flora.</div>
+      <div class="stop-detail">Some hilly paths but benches throughout. Good afternoon stroll. The garden feels genuinely wild and lush compared to the more manicured tourist gardens.</div>
+      <div class="badge-row"><span class="badge badge-seniors">Benches throughout</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-coral">7</div>
+    <div class="stop-body">
+      <div class="stop-name">Ermida de Mãe de Deus viewpoint</div>
+      <div class="stop-desc">Best panoramic views of the city and harbour. Steep path up.</div>
+      <div class="stop-detail">Daughter and younger members make the climb for the view. Mom and friend wait at the café below with coffee. The view over the whole city is worth the effort for those who go.</div>
+      <div class="badge-row"><span class="badge badge-active">Steep path — active only</span><span class="badge badge-seniors">Café waiting spot below</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+</div>
+
+<!-- FURNAS TAB -->
+<div id="tab-furnas" class="tab-content">
+  <div class="weather-banner">
+    <div class="weather-icon">♨️</div>
+    <div>
+      <div class="weather-label">Best weather condition</div>
+      <div class="weather-text">Any — Furnas valley is sheltered and excellent even in light rain. Book the cozido restaurant and Terra Nostra before you leave Canada.</div>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-pill">Full day</div>
+    <div class="meta-pill">~55 km south coast route</div>
+    <div class="meta-pill">50 min from base</div>
+  </div>
+
+  <div class="tip-box">
+    <strong>The Underground Meal — Most Important Booking</strong>
+    The cozido restaurants cook only what's been reserved. Call 2–3 days ahead or ask your accommodation to phone for you. Tony's: +351 296 584 290
+  </div>
+
+  <div class="day-label">Morning — South Coast Arrival</div>
+  <div class="section-title">En Route via Ribeira Quente</div>
+  <div class="section-sub">Depart 9:00 AM</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">1</div>
+    <div class="stop-body">
+      <div class="stop-name">Ribeira Quente village (en route)</div>
+      <div class="stop-desc">Tiny south coast fishing village with warm volcanic ocean vents nearby.</div>
+      <div class="stop-detail">Stop for a coffee by the waterfront. Mom and friend stay in the flat village while daughter can walk Praia do Fogo beach. The village is small and completely accessible.</div>
+      <div class="badge-row"><span class="badge badge-seniors">Flat village café stop</span><span class="badge badge-active">Beach walk optional</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">2</div>
+    <div class="stop-body">
+      <div class="stop-name">Furnas caldeiras — the steam vents</div>
+      <div class="stop-desc">Bubbling, steaming volcanic vents right in the village. Arrive ~11 AM to see the cozido pots retrieved.</div>
+      <div class="stop-detail">Flat, paved path around the caldeiras. The restaurant staff drive up before sunrise to bury the pots — at around 11–11:30 AM you may see them being retrieved from the volcanic earth. Genuinely extraordinary to witness. The whole area smells of sulfur — perfectly normal.</div>
+      <div class="badge-row"><span class="badge badge-all">Flat paved path, accessible</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+  <div class="day-label">Midday — The Main Event</div>
+  <div class="section-title">Cozido das Furnas</div>
+  <div class="section-sub">Noon – 2:00 PM</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-gold">3</div>
+    <div class="stop-body">
+      <div class="stop-name">The underground meal</div>
+      <div class="stop-desc">Pork, beef, chicken, chouriço, blood sausage, cabbage, potatoes — cooked underground by volcanic steam for 6 hours.</div>
+      <div class="stop-detail">This is the meal Vavo will talk about for years. Best restaurants: Tony's (most authentic, very local), Caldeiras & Vulcões (popular, good English), Terra Nostra Garden Hotel (more formal). Prices €15–25 per person. Ask a local guide to arrange watching your pot retrieved from the ground — the full private experience.</div>
+      <div class="badge-row"><span class="badge badge-book">Reserve 2–3 days ahead</span><span class="badge badge-all">Served at table, no mobility issues</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+  <div class="day-label">Afternoon — Terra Nostra</div>
+  <div class="section-title">Botanical Garden & Thermal Pool</div>
+  <div class="section-sub">2:30 – 5:30 PM</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-green">4</div>
+    <div class="stop-body">
+      <div class="stop-name">Parque Terra Nostra</div>
+      <div class="stop-desc">12-hectare botanical garden with 600+ camellias and famous iron-rich thermal pool at 40°C.</div>
+      <div class="stop-detail">Public hours 10:30 AM – 4:30 PM. €17 per adult. Bring dark swimwear — the iron-rich water will stain it. The garden paths are largely flat and wide — seniors can stroll comfortably while others soak. Pico do Ferro viewpoint (for Furnas lake views) is a short drive away if anyone wants an after-soak view.</div>
+      <div class="badge-row"><span class="badge badge-all">Garden flat & accessible</span><span class="badge badge-book">Book: parqueterranostra.com</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-purple">5</div>
+    <div class="stop-body">
+      <div class="stop-name">Poça da Dona Beija (optional evening)</div>
+      <div class="stop-desc">Six open-air thermal pools in a lush garden. Open until 11 PM.</div>
+      <div class="stop-detail">Excellent for a second evening soak under the stars. Daughter can return after dropping seniors. Strict timed entry, no refunds — book in advance. The night atmosphere here is magical.</div>
+      <div class="badge-row"><span class="badge badge-active">Evening option for active group</span><span class="badge badge-book">Book: pocadonabeija.pt</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+</div>
+
+<!-- NORTHEAST TAB -->
+<div id="tab-ne" class="tab-content">
+  <div class="weather-banner">
+    <div class="weather-icon">🌿</div>
+    <div>
+      <div class="weather-label">★ Optional — Best for a clear day</div>
+      <div class="weather-text">The wildest, least-visited part of São Miguel. The drive alone is extraordinary. Start early — it's a long day, ~130 km round trip.</div>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-pill">Full day</div>
+    <div class="meta-pill">~130 km round trip</div>
+    <div class="meta-pill">Early start important</div>
+  </div>
+
+  <div class="day-label">Morning — Tea & North Coast</div>
+  <div class="section-title">Gorreana & Ribeira dos Caldeirões</div>
+  <div class="section-sub">Depart 8:30 AM</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-green">1</div>
+    <div class="stop-body">
+      <div class="stop-name">Gorreana Tea Plantation</div>
+      <div class="stop-desc">First stop east. Free guided tour and tasting. Opens 8 AM weekdays.</div>
+      <div class="stop-detail">You'll likely be the first people there — the plantation in morning mist is extraordinary. Completely flat and accessible for everyone. Buy tea to take home.</div>
+      <div class="badge-row"><span class="badge badge-all">Flat, free, accessible</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">2</div>
+    <div class="stop-body">
+      <div class="stop-name">Miradouro de Santa Iria</div>
+      <div class="stop-desc">Clifftop north coast panoramas. Short walk from parking.</div>
+      <div class="stop-detail">One of the most dramatic coastal viewpoints on the island. The terrace of green cliffs dropping to the Atlantic is unforgettable. 5-minute flat walk from the car.</div>
+      <div class="badge-row"><span class="badge badge-all">5-min walk from parking</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">3</div>
+    <div class="stop-body">
+      <div class="stop-name">Ribeira dos Caldeirões Natural Park</div>
+      <div class="stop-desc">River canyon with waterfalls, old stone mills, and Macaronesian flora.</div>
+      <div class="stop-detail">Main flat park path (20–30 min) suitable for seniors. Daughter: book canyoning in advance with Louis and Marto — rappelling, jumping, climbing. One of the most reviewed activities on the island for families. Meet up for lunch in Nordeste after.</div>
+      <div class="badge-row"><span class="badge badge-seniors">Flat park path</span><span class="badge badge-active">Canyoning for daughter — book ahead</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+  <div class="day-label">Midday — Village Lunch</div>
+  <div class="section-title">Nordeste Town</div>
+  <div class="section-sub">12:00 – 2:00 PM</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-gold">4</div>
+    <div class="stop-body">
+      <div class="stop-name">Nordeste village</div>
+      <div class="stop-desc">Igreja de São Jorge, the seven-arch Ponte dos 7 Arcos, local museum.</div>
+      <div class="stop-detail">Tiny, beautiful, and very peaceful. Park once and walk. The seven-arch bridge dates to 1883 and is one of the most beautiful in the archipelago. Local restaurants serve fresh grilled fish — simple, excellent, inexpensive. No reservations needed.</div>
+      <div class="badge-row"><span class="badge badge-all">Flat village, easy for everyone</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+  <div class="day-label">Afternoon — Coastal Viewpoints</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-purple">5</div>
+    <div class="stop-body">
+      <div class="stop-name">Miradouro da Ponta do Sossego</div>
+      <div class="stop-desc">The best coastal viewpoint in Nordeste. 13,000 m² of flower gardens with jaw-dropping cliff views.</div>
+      <div class="stop-detail">One of the most beautiful maintained viewpoints on the entire island. Free parking right at the viewpoint edge, toilets on site, picnic areas, flower beds. Seniors can drive right up to the view. A genuine highlight.</div>
+      <div class="badge-row"><span class="badge badge-all">Park right at the viewpoint</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-purple">6</div>
+    <div class="stop-body">
+      <div class="stop-name">Ponta da Madrugada viewpoint</div>
+      <div class="stop-desc">6 minutes from Sossego. Famous sunrise spot with picnic areas.</div>
+      <div class="stop-detail">Gardens, picnic tables, and another extraordinary cliff-edge view. The name means "dawn" — famous island-wide as the best sunrise spot if you're staying nearby.</div>
+      <div class="badge-row"><span class="badge badge-all">Accessible</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-ocean">7</div>
+    <div class="stop-body">
+      <div class="stop-name">Farol do Arnel lighthouse (1876)</div>
+      <div class="stop-desc">The Azores' oldest lighthouse — stunning clifftop viewpoint.</div>
+      <div class="stop-detail">Active group: walk down the steep switchback road to the lighthouse itself. Everyone else: spectacular view from Miradouro da Ponta do Arnel above — no descent needed. Home by 7 PM.</div>
+      <div class="badge-row"><span class="badge badge-active">Descent for active group</span><span class="badge badge-seniors">Upper viewpoint, no descent needed</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+</div>
+
+<!-- HIKE DAY TAB -->
+<div id="tab-hike" class="tab-content">
+  <div class="weather-banner">
+    <div class="weather-icon">🥾</div>
+    <div>
+      <div class="weather-label">Phil + Wife + Daughter only</div>
+      <div class="weather-text">Mom and her friend rest at home, explore Rabo de Peixe village, sit at the harbour. A perfect slow morning for them.</div>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-pill">Half day</div>
+    <div class="meta-pill">~4–5 hours total</div>
+    <div class="meta-pill">Back by 1:30 PM</div>
+    <div class="meta-pill">35 min from base</div>
+  </div>
+
+  <div class="tip-box">
+    <strong>The trail</strong>
+    Janela do Inferno (PRC37 SMI) — short, weird in the best way, lush as anything. Jungle tunnels, ancient aqueducts, moss-covered walls, and a vertical rock face where water bursts straight out of the cliff.
+  </div>
+
+  <div class="hike-stats">
+    <div class="hike-stat">
+      <div class="hike-stat-val">7.5 km</div>
+      <div class="hike-stat-label">Loop distance</div>
+    </div>
+    <div class="hike-stat">
+      <div class="hike-stat-val">269 m</div>
+      <div class="hike-stat-label">Elevation gain</div>
+    </div>
+    <div class="hike-stat">
+      <div class="hike-stat-val">2–2.5 hr</div>
+      <div class="hike-stat-label">Hiking time</div>
+    </div>
+  </div>
+
+  <div class="section-title">The Day</div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-ocean">1</div>
+    <div class="stop-body">
+      <div class="stop-name">8:30 AM — Depart Rabo de Peixe</div>
+      <div class="stop-desc">35-minute drive to Remédios picnic area, Lagoa municipality.</div>
+      <div class="stop-detail">The trailhead is at the Remédios picnic area. There's a small food truck here serving excellent burgers and coffee — fuel up before you head in. Free parking and public toilets on site.</div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-green">2</div>
+    <div class="stop-body">
+      <div class="stop-name">9:15 AM — Hit the trail</div>
+      <div class="stop-desc">Loop starts through farmland, then transitions suddenly to jungle.</div>
+      <div class="stop-detail">The first section climbs through cow pastures with incredible views back toward Ponta Delgada and the south coast. Then the trail turns into something completely different — dense canopy, water everywhere, moss on every surface. The transition is startling and wonderful.</div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">3</div>
+    <div class="stop-body">
+      <div class="stop-name">The tunnels — bring your flashlight!</div>
+      <div class="stop-desc">Four ancient aqueduct tunnels. Dark, atmospheric, slightly Indiana Jones.</div>
+      <div class="stop-detail">These are the original water supply tunnels that fed the Alcohol Factory of Lagoa. Completely walkable but genuinely dark — headlamp essential. The aqueduct channel has water in it so your boots will get wet. This is where the hike earns its reputation.</div>
+      <div class="badge-row"><span class="badge badge-book">Headlamp essential — non-negotiable</span></div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-teal">4</div>
+    <div class="stop-body">
+      <div class="stop-name">Janela do Inferno — Window to Hell</div>
+      <div class="stop-desc">A vertical rock face with water bursting from a cavity in the cliff. Small clear lagoon at the base.</div>
+      <div class="stop-detail">This is the destination. The name is dramatic but the reality is subtle and beautiful — water emerging from the rock in a way that looks almost unnatural. Crystal clear pool at the base with tiny newts. Sit here, have a snack, let it sink in. Then loop back through the old aqueduct system and the village of Remédios.</div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <div class="stop-card" onclick="toggleStop(this)">
+    <div class="stop-num num-gold">5</div>
+    <div class="stop-body">
+      <div class="stop-name">11:45 AM — Drive to Vila Franca do Campo</div>
+      <div class="stop-desc">15 minutes south for a late morning coffee or early lunch by the water.</div>
+      <div class="stop-detail">Charming south coast town. Great local restaurants, good seafood. From here it's only 25 minutes back to Rabo de Peixe. Back with the ladies by 1:00–1:30 PM.</div>
+    </div>
+    <div class="stop-chevron">▼</div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-title">Pack List</div>
+  <div class="section-sub">Don't leave the house without these</div>
+
+  <div style="background:#fff;border-radius:var(--radius);border:1px solid var(--sand-dark);padding:14px 16px;margin-bottom:10px;">
+    <ul class="pack-list">
+      <li>Headlamp or flashlight — essential for the tunnels, not optional</li>
+      <li>Waterproof trail shoes or hiking boots with good grip</li>
+      <li>Extra socks — the aqueduct will wet your feet</li>
+      <li>Light rain jacket and a layer</li>
+      <li>Water (min. 1.5L each) and snacks — no facilities on trail</li>
+      <li>Download trail on AllTrails (PRC37 SMI) before leaving — no signal on trail</li>
+      <li>Sunscreen for the exposed farmland section at the start</li>
+    </ul>
+  </div>
+
+  <div class="tip-box">
+    <strong>Good to know</strong>
+    The trail is well-marked with yellow and red blazes — hard to get lost. The inner forest section can be muddy after rain. Best in morning when light filters through the canopy. No guide needed.
+  </div>
+</div>
+
+<!-- TIPS TAB -->
+<div id="tab-tips" class="tab-content">
+
+  <div class="podcast-card">
+    <div class="podcast-icon">🎙️</div>
+    <div class="podcast-title">Stories with Vavo</div>
+    <div class="podcast-sub">The Azores Episode — coming June 2026</div>
+  </div>
+
+  <div class="section-title">Book Before You Fly</div>
+  <div class="section-sub">These fill up in June — don't leave it until you arrive</div>
+
+  <div class="book-card">
+    <div class="book-card-title">⚠️ Caldeira Velha hot springs</div>
+    <div class="book-card-text">Timed entry, 100 people per 90-min slot. Sells out days ahead in June.<br><strong>caldeiravelhatickets.com</strong></div>
+  </div>
+  <div class="book-card">
+    <div class="book-card-title">⚠️ Terra Nostra Park thermal pool</div>
+    <div class="book-card-text">Public hours 10:30–4:30. €17/adult. Popular in June.<br><strong>parqueterranostra.com</strong></div>
+  </div>
+  <div class="book-card">
+    <div class="book-card-title">⚠️ Cozido das Furnas — Tony's Restaurant</div>
+    <div class="book-card-text">They cook only what's reserved. Call 2–3 days ahead.<br><strong>+351 296 584 290</strong></div>
+  </div>
+  <div class="book-card">
+    <div class="book-card-title">⚠️ Poça da Dona Beija</div>
+    <div class="book-card-text">Strict timed entry, no refunds. Open until 11 PM.<br><strong>pocadonabeija.pt</strong></div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-title">Local Private Guides</div>
+  <div class="section-sub">Smaller, cheaper, and better than the big tour companies</div>
+
+  <div class="guide-card">
+    <div class="guide-star">★★★★★</div>
+    <div class="guide-name">Flávio Ponte — São Miguel Exclusive Tours</div>
+    <div class="guide-text">Priced per vehicle, not per person. Excellent for mixed-age groups. Very highly rated.</div>
+    <div class="guide-url">saomiguelexclusivetours.com</div>
+  </div>
+  <div class="guide-card">
+    <div class="guide-star">★★★★★</div>
+    <div class="guide-name">João — Pure Azores</div>
+    <div class="guide-text">The most mentioned guide name in reviews across the island. Shared van tours with great value.</div>
+    <div class="guide-url">pureazores.com</div>
+  </div>
+  <div class="guide-card">
+    <div class="guide-star">★★★★★</div>
+    <div class="guide-name">Filipe — Azores By Locals</div>
+    <div class="guide-text">Private Jeep and van tours. Personalised and weather-adaptive. Great family reviews.</div>
+    <div class="guide-url">azoresbylocals.com</div>
+  </div>
+  <div class="guide-card">
+    <div class="guide-star">★★★★★</div>
+    <div class="guide-name">WildScape Azores Tours</div>
+    <div class="guide-text">New in 2024. Small local team, very flexible. Book directly for best price.</div>
+    <div class="guide-url">wildscapeazores.com</div>
+  </div>
+  <div class="guide-card">
+    <div class="guide-star">★★★★★</div>
+    <div class="guide-name">Pedro Ferreira — Azores Tours</div>
+    <div class="guide-text">14+ years, native to São Miguel. Repeatedly recommended for elderly travellers. Pay after the tour.</div>
+    <div class="guide-url">Ask at your accommodation</div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-title">Sunday Trading</div>
+
+  <div class="tip-box">
+    <strong>What's closed on Sundays</strong>
+    Most small independent shops. Mercado da Graça in Ponta Delgada (closed Sunday, Saturday until 2 PM only). Central Ponta Delgada shops mostly closed.
+  </div>
+  <div class="tip-box">
+    <strong>What stays open</strong>
+    All restaurants — Sunday lunch is a big cultural event in Portugal. All tourist attractions, thermal pools, viewpoints. Parque Atlântico shopping mall in Ponta Delgada (has a large supermarket if you need supplies).
+  </div>
+  <div class="tip-box">
+    <strong>June 10 — Portugal National Day</strong>
+    Public holiday. Tourist sites and restaurants stay open. Some local shops may close. Plan a day trip rather than a shopping day.
+  </div>
+
+  <hr class="divider">
+  <div class="section-title">Essential Apps & Links</div>
+
+  <div style="background:#fff;border-radius:var(--radius);border:1px solid var(--sand-dark);padding:14px 16px;margin-bottom:10px;">
+    <ul class="pack-list">
+      <li><strong>spotazores.com</strong> — Live webcams at every major viewpoint. Check every morning before deciding your day.</li>
+      <li><strong>AllTrails</strong> — Download PRC37 SMI (Janela do Inferno) before the hike day. No signal on trail.</li>
+      <li><strong>Windy or Windguru</strong> — Most accurate weather forecasts for the Azores.</li>
+      <li><strong>Google Maps offline</strong> — Download São Miguel offline before you fly. Remote areas have no signal.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+  <div class="section-title">Practical Tips</div>
+
+  <div class="tip-box">
+    <strong>Dark swimwear for thermal pools</strong>
+    Both Terra Nostra and Caldeira Velha have iron-rich water that permanently stains light-coloured swimwear. Bring old dark suits for these days.
+  </div>
+  <div class="tip-box">
+    <strong>Minivan strategy</strong>
+    Always look for drop-off points before parking. For Mom and her friend — pull right up to the entrance of every attraction, let them out, then go park. Every itinerary is built with this in mind.
+  </div>
+  <div class="tip-box">
+    <strong>Azores driving tips</strong>
+    Roads are generally good but mountain routes can be narrow and very winding. Take it slow — the scenery demands it anyway. Locals drive fast; let them pass. Automatic transmission recommended.
+  </div>
+  <div class="tip-box">
+    <strong>June weather reality</strong>
+    Average 18–21°C. Expect the odd shower even on sunny days. Always have a light rain jacket in the car. The hydrangeas will be in full bloom lining the roads — one of the most beautiful times to visit.
+  </div>
+
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleStop(card) {
+    card.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
