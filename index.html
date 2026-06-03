@@ -2,346 +2,455 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Azores 2026">
-<title>São Miguel — Azores Trip 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>São Miguel · Azores 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --ocean:#1a3a4a;--ocean-mid:#2a5568;--teal:#2d9b8a;--teal-light:#3dbba8;
-  --sand:#f5f0e8;--sand-dark:#e8e0d0;--cream:#fdfaf5;
-  --text:#1a2a2a;--text-soft:#4a6068;--text-muted:#7a9098;
-  --gold:#c9973a;--gold-light:#e8b84b;--coral:#d4614a;
-  --green:#2d7a55;--purple:#6b4c8a;--white:#ffffff;
-  --r:14px;--r-sm:8px;
-  --lt:#e0f5f2;--lg:#e0f0e8;--lo:#fdf3e0;
-  --lc:#fdecea;--lb:#e0ecf5;--lp:#ede8f5;
+  --navy:#1A3A4A;--navy-mid:#2A5568;--teal:#2D9B8A;--teal-lt:#3DBBA8;
+  --cream:#FDFAF5;--sand:#F0EBE0;--sand-dark:#E0D8CB;
+  --gold:#C9973A;--gold-lt:#F0D98A;
+  --coral:#D4614A;--coral-lt:#FDECEA;
+  --green:#2D7A55;--green-lt:#E0F0E8;
+  --purple:#4A1A4A;--purple-lt:#EDE8F5;
+  --teal-lt2:#E0F5F2;--ocean-lt:#E0ECF5;
+  --text:#1A2A2A;--text-soft:#4A5568;--text-muted:#7A9098;
+  --white:#FFFFFF;
+  --r:12px;--r-sm:7px;
+  --ff-display:'Fraunces',Georgia,serif;
+  --ff-body:'Plus Jakarta Sans',-apple-system,sans-serif;
 }
-body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;overflow-x:hidden}
-.tab-radio{display:none}
-.app-header{background:var(--ocean);padding:52px 20px 0;position:relative;overflow:hidden;z-index:1}
-.app-header::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(45,155,138,.15);pointer-events:none}
-.header-label{font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--teal-light);margin-bottom:6px}
-.header-title{font-family:'Playfair Display',serif;font-size:26px;color:#fff;line-height:1.2;margin-bottom:4px}
-.header-sub{font-size:13px;color:rgba(255,255,255,.55);font-weight:300;margin-bottom:12px}
-.header-dates{display:inline-flex;align-items:center;gap:6px;margin-bottom:0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:5px 12px;font-size:12px;color:rgba(255,255,255,.8)}
-.header-dates span{color:var(--gold-light);font-weight:500}
-.tab-bar{background:var(--ocean);padding:10px 12px 12px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(26,58,74,.3)}
-.tab-bar::-webkit-scrollbar{display:none}
-.tab-label{flex-shrink:0;padding:7px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.15);background:transparent;color:rgba(255,255,255,.55);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .2s;user-select:none}
-.tab-label:active{transform:scale(.96)}
-#t0:checked~*.tab-bar label[for="t0"],#t1:checked~*.tab-bar label[for="t1"],#t2:checked~*.tab-bar label[for="t2"],
-#t3:checked~*.tab-bar label[for="t3"],#t4:checked~*.tab-bar label[for="t4"],#t5:checked~*.tab-bar label[for="t5"],
-#t6:checked~*.tab-bar label[for="t6"],#t7:checked~*.tab-bar label[for="t7"],#t8:checked~*.tab-bar label[for="t8"],
-#t9:checked~*.tab-bar label[for="t9"],#t10:checked~*.tab-bar label[for="t10"]{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 12px rgba(45,155,138,.4)}
-.tab-panel{display:none;padding:20px 16px 100px}
-#t0:checked~*#p0,#t1:checked~*#p1,#t2:checked~*#p2,#t3:checked~*#p3,#t4:checked~*#p4,
-#t5:checked~*#p5,#t6:checked~*#p6,#t7:checked~*#p7,#t8:checked~*#p8,#t9:checked~*#p9,#t10:checked~*#p10{display:block}
-.home-card{background:var(--ocean);border-radius:var(--r);padding:16px;margin-bottom:20px;color:#fff}
-.home-card-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-light);margin-bottom:4px}
-.home-card-name{font-family:'Playfair Display',serif;font-size:17px;margin-bottom:4px}
-.home-card-addr{font-size:12px;color:rgba(255,255,255,.6);line-height:1.5}
-.weather-block{background:var(--ocean);border-radius:var(--r);padding:13px 15px;margin-bottom:14px;display:flex;gap:12px;align-items:flex-start}
-.wi{font-size:22px;flex-shrink:0;margin-top:2px}
-.wl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-light);margin-bottom:3px;font-weight:500}
-.wt{font-size:12px;color:rgba(255,255,255,.82);line-height:1.5}
-.meta-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
-.mp{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--sand-dark);color:var(--text-soft);background:#fff;font-weight:500}
-.sec-label{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:16px 0 8px;padding:3px 10px;background:var(--lt);border-radius:20px;display:inline-block}
-.stop{background:#fff;border-radius:var(--r);border:1px solid var(--sand-dark);padding:13px;margin-bottom:9px;display:flex;gap:11px;box-shadow:0 2px 8px rgba(26,58,74,.05)}
-.snum{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px}
-.nt{background:var(--lt);color:var(--teal)}.ng{background:var(--lg);color:var(--green)}
-.no{background:var(--lo);color:var(--gold)}.nc{background:var(--lc);color:var(--coral)}
-.nb{background:var(--lb);color:var(--ocean-mid)}.np{background:var(--lp);color:var(--purple)}
-.sbody{flex:1;min-width:0}
-.sname{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px;line-height:1.3}
-.sdesc{font-size:12px;color:var(--text-soft);line-height:1.55;margin-bottom:5px}
-.sdetail{font-size:11.5px;color:var(--text-muted);line-height:1.55;margin-bottom:6px}
-.map-btn{display:inline-flex;align-items:center;gap:5px;background:var(--ocean);color:#fff;font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;text-decoration:none;letter-spacing:.04em;margin-top:2px;transition:background .15s}
+html,body{height:100%;font-family:var(--ff-body);background:var(--cream);color:var(--text);overflow-x:hidden}
+input[type=radio]{display:none}
+
+/* ── APP SHELL ── */
+.app{display:flex;flex-direction:column;height:100dvh;max-width:480px;margin:0 auto;position:relative}
+
+/* ── HEADER ── */
+.hdr{background:var(--navy);padding:env(safe-area-inset-top,44px) 18px 0;flex-shrink:0;position:relative;overflow:hidden}
+.hdr::after{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(45,155,138,.12);pointer-events:none}
+.hdr-top{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:10px}
+.hdr-eyebrow{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-lt);font-weight:600;margin-bottom:4px}
+.hdr-title{font-family:var(--ff-display);font-size:22px;color:var(--white);line-height:1.1;font-weight:600}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,.45);font-weight:300;margin-top:2px}
+.hdr-badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:4px 10px;font-size:10px;color:var(--teal-lt);font-weight:500;white-space:nowrap;flex-shrink:0;margin-left:8px;margin-bottom:4px}
+
+/* ── TAB BAR ── */
+.tabs{background:var(--navy);padding:0 12px 10px;display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex-shrink:0;box-shadow:0 3px 20px rgba(26,58,74,.4);position:sticky;top:0;z-index:99}
+.tabs::-webkit-scrollbar{display:none}
+.tab-lbl{flex-shrink:0;padding:6px 13px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(255,255,255,.45);font-family:var(--ff-body);font-size:11.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .18s;user-select:none;-webkit-user-select:none}
+.tab-lbl:active{transform:scale(.95)}
+
+/* ── CONTENT PANELS ── */
+.panels{flex:1;overflow:hidden;position:relative}
+.panel{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 15px calc(env(safe-area-inset-bottom,0px) + 20px);display:none;-webkit-overflow-scrolling:touch}
+
+/* ── RADIO SWITCHING ── */
+#r0:checked~.app .tabs label[for=r0],#r1:checked~.app .tabs label[for=r1],
+#r2:checked~.app .tabs label[for=r2],#r3:checked~.app .tabs label[for=r3],
+#r4:checked~.app .tabs label[for=r4],#r5:checked~.app .tabs label[for=r5],
+#r6:checked~.app .tabs label[for=r6],#r7:checked~.app .tabs label[for=r7],
+#r8:checked~.app .tabs label[for=r8],#r9:checked~.app .tabs label[for=r9]{
+  background:var(--teal);border-color:var(--teal);color:var(--white);
+  box-shadow:0 2px 12px rgba(45,155,138,.45)}
+#r0:checked~.app .panels #p0,#r1:checked~.app .panels #p1,
+#r2:checked~.app .panels #p2,#r3:checked~.app .panels #p3,
+#r4:checked~.app .panels #p4,#r5:checked~.app .panels #p5,
+#r6:checked~.app .panels #p6,#r7:checked~.app .panels #p7,
+#r8:checked~.app .panels #p8,#r9:checked~.app .panels #p9{display:block}
+
+/* ── DAY HEADER BANNER ── */
+.day-hdr{border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.day-hdr .eyebrow{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:5px}
+.day-hdr .title{font-family:var(--ff-display);font-size:19px;color:var(--white);line-height:1.15;margin-bottom:3px}
+.day-hdr .drive{font-size:10px;color:rgba(255,255,255,.55);font-weight:500;letter-spacing:.03em}
+
+/* ── SECTION LABELS ── */
+.sec{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);background:var(--teal-lt2);padding:3px 9px;border-radius:20px;display:inline-block;margin:12px 0 7px}
+
+/* ── STOP CARDS ── */
+.stop{background:var(--white);border-radius:var(--r);border:1px solid var(--sand-dark);padding:11px 13px 11px 0;margin-bottom:8px;display:flex;gap:0;box-shadow:0 1px 6px rgba(26,58,74,.05);overflow:hidden}
+.stop-bar{width:3px;border-radius:3px;flex-shrink:0;margin-right:11px;align-self:stretch}
+.stop-body{flex:1;min-width:0}
+.stop-time{font-size:10px;font-weight:700;color:var(--navy-mid);letter-spacing:.03em;margin-bottom:3px}
+.stop-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:3px}
+.stop-desc{font-size:12px;color:var(--text-soft);line-height:1.55;margin-bottom:5px}
+.stop-detail{font-size:11.5px;color:var(--text-muted);line-height:1.5;margin-bottom:5px}
+.map-btn{display:inline-flex;align-items:center;gap:4px;background:var(--navy);color:var(--white);font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;text-decoration:none;margin-top:3px;transition:background .15s}
 .map-btn:active{background:var(--teal)}
-.map-btn::before{content:'📍';font-size:10px}
-.brow{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.badge{font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px}
-.ba{background:var(--lg);color:var(--green)}.bs{background:var(--lo);color:var(--gold)}
-.bc{background:var(--lc);color:var(--coral)}.bi{background:var(--lb);color:var(--ocean-mid)}
-.ball{background:var(--lt);color:var(--teal)}
-.tip{background:#fff;border-left:3px solid var(--teal);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:11px 13px;margin-bottom:12px;font-size:12px;color:var(--text-soft);line-height:1.6}
-.tip strong{color:var(--text);display:block;margin-bottom:3px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
-.book{background:linear-gradient(135deg,var(--lc),var(--lo));border:1px solid #f5d5c0;border-radius:var(--r);padding:13px 15px;margin-bottom:9px}
-.book-t{font-size:13px;font-weight:600;color:var(--coral);margin-bottom:4px}
-.book-b{font-size:12px;color:var(--text-soft);line-height:1.55}
-.guide{background:#fff;border-radius:var(--r);border:1px solid var(--sand-dark);padding:13px 15px;margin-bottom:9px;box-shadow:0 2px 8px rgba(26,58,74,.05)}
-.gstar{color:var(--gold);font-size:11px;margin-bottom:3px}
-.gname{font-size:13px;font-weight:600;color:var(--ocean);margin-bottom:3px}
-.gbody{font-size:12px;color:var(--text-soft);line-height:1.5;margin-bottom:3px}
-.gurl{font-size:11px;color:var(--teal);font-weight:600}
-.day-hdr{border-radius:var(--r);padding:14px 15px;margin-bottom:14px;display:flex;gap:12px;align-items:center}
-.dh-em{font-size:24px;flex-shrink:0}
-.dh-title{font-family:'Playfair Display',serif;font-size:16px;color:#fff;margin-bottom:2px}
-.dh-sub{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:2px}
-.dh-drive{font-size:10px;color:var(--teal-light);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.hstat{background:#fff;border:1px solid var(--sand-dark);border-radius:var(--r-sm);padding:10px;text-align:center}
-.hstat-v{font-size:15px;font-weight:700;color:var(--ocean)}
-.hstat-l{font-size:10px;color:var(--text-muted);margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
-.toc-row{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--sand-dark);align-items:baseline}
-.toc-day{font-size:10px;font-weight:700;color:var(--teal);width:50px;flex-shrink:0}
-.toc-label{font-size:11px;color:var(--text-muted);width:80px;flex-shrink:0}
-.toc-name{font-size:12px;color:var(--text-soft);flex:1}
-hr.div{border:none;border-top:1px dashed var(--sand-dark);margin:16px 0}
-.app-link{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--sand-dark);border-radius:var(--r);padding:11px 13px;margin-bottom:8px}
-.app-link-name{font-size:13px;font-weight:600;color:var(--ocean);margin-bottom:2px}
-.app-link-desc{font-size:11px;color:var(--text-soft)}
-.app-link-icon{font-size:20px;flex-shrink:0}
-@media(min-width:480px){.tab-panel{padding:24px 20px 100px;max-width:600px;margin:0 auto}}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px}
+.bt{background:var(--teal-lt2);color:var(--teal)}
+.bg{background:var(--green-lt);color:var(--green)}
+.bo{background:#FDF3E0;color:var(--gold)}
+.bc{background:var(--coral-lt);color:var(--coral)}
+.bn{background:var(--ocean-lt);color:var(--navy-mid)}
+
+/* ── TIP BLOCKS ── */
+.tip{border-left:3px solid var(--teal);background:var(--teal-lt2);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 12px;margin-bottom:12px;font-size:12px;color:var(--text-soft);line-height:1.55}
+.tip strong{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--navy);margin-bottom:3px}
+.tip.warn{border-color:var(--coral);background:var(--coral-lt);color:var(--text-soft)}
+.tip.warn strong{color:var(--coral)}
+.tip.gold{border-color:var(--gold);background:#FDF3E0;color:var(--text-soft)}
+.tip.gold strong{color:var(--gold)}
+.tip.green{border-color:var(--green);background:var(--green-lt)}
+.tip.green strong{color:var(--green)}
+
+/* ── BOOK BLOCKS ── */
+.book{background:var(--coral-lt);border-left:4px solid var(--coral);border-radius:0 var(--r) var(--r) 0;padding:12px 14px;margin-bottom:10px}
+.book-title{font-size:12px;font-weight:700;color:var(--coral);margin-bottom:4px}
+.book-body{font-size:11.5px;color:var(--text-soft);line-height:1.55}
+
+/* ── HOME CARDS ── */
+.home-card{background:var(--navy);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;color:var(--white)}
+.home-card .lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-lt);margin-bottom:5px}
+.home-card .name{font-family:var(--ff-display);font-size:16px;margin-bottom:3px}
+.home-card .addr{font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.5}
+
+/* ── PERSON ROW ── */
+.person{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--sand-dark)}
+.person:last-child{border-bottom:none}
+.person-em{font-size:20px;width:36px;height:36px;background:var(--sand);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.person-name{font-size:13px;font-weight:600;color:var(--text)}
+.person-role{font-size:11px;color:var(--text-muted);margin-top:1px}
+.person-badge{margin-left:auto;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px}
+
+/* ── TOC ROWS ── */
+.toc-row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--sand-dark);align-items:flex-start}
+.toc-row:last-child{border-bottom:none}
+.toc-date{font-size:10px;font-weight:700;color:var(--teal);width:56px;flex-shrink:0;padding-top:1px}
+.toc-day{font-size:10.5px;font-weight:600;color:var(--navy);width:80px;flex-shrink:0;padding-top:1px}
+.toc-desc{font-size:11.5px;color:var(--text-soft);flex:1;line-height:1.45}
+
+/* ── GUIDE CARDS ── */
+.guide{background:var(--white);border:1px solid var(--sand-dark);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 6px rgba(26,58,74,.05)}
+.guide-stars{font-size:11px;color:var(--gold);margin-bottom:3px}
+.guide-name{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.guide-body{font-size:12px;color:var(--text-soft);line-height:1.5;margin-bottom:3px}
+.guide-contact{font-size:11px;font-weight:600;color:var(--teal)}
+
+/* ── TABLE ── */
+.t{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:12px}
+.t th{background:var(--navy);color:var(--white);padding:7px 9px;text-align:left;font-size:10px;letter-spacing:.04em}
+.t td{padding:8px 9px;border-bottom:1px solid var(--sand-dark);color:var(--text-soft);vertical-align:top;line-height:1.4}
+.t tr:last-child td{border-bottom:none}
+.t tr:nth-child(even) td{background:var(--sand)}
+.t td:first-child{color:var(--text);font-weight:600}
+
+/* ── STAT PILLS ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.stat{background:var(--white);border:1px solid var(--sand-dark);border-radius:var(--r-sm);padding:10px 8px;text-align:center}
+.stat-v{font-family:var(--ff-display);font-size:17px;font-weight:600;color:var(--navy)}
+.stat-l{font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+
+/* ── PACK LIST ── */
+.pack-item{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--sand-dark);align-items:flex-start;font-size:12px;color:var(--text-soft)}
+.pack-item:last-child{border-bottom:none}
+.pack-check{color:var(--teal);font-weight:700;flex-shrink:0;padding-top:1px}
+
+/* ── BDAY SPECIAL ── */
+.bday-banner{background:linear-gradient(135deg,var(--purple),#6B2A6B);border-radius:var(--r);padding:16px;margin-bottom:14px;text-align:center;color:var(--white)}
+.bday-banner .em{font-size:32px;margin-bottom:6px}
+.bday-banner h2{font-family:var(--ff-display);font-size:20px;margin-bottom:4px}
+.bday-banner p{font-size:12px;color:rgba(255,255,255,.6)}
+
+@media(min-width:500px){.app{box-shadow:0 0 60px rgba(0,0,0,.15)}}
 </style>
 </head>
 <body>
-<input class="tab-radio" type="radio" name="tabs" id="t0" checked>
-<input class="tab-radio" type="radio" name="tabs" id="t1">
-<input class="tab-radio" type="radio" name="tabs" id="t2">
-<input class="tab-radio" type="radio" name="tabs" id="t3">
-<input class="tab-radio" type="radio" name="tabs" id="t4">
-<input class="tab-radio" type="radio" name="tabs" id="t5">
-<input class="tab-radio" type="radio" name="tabs" id="t6">
-<input class="tab-radio" type="radio" name="tabs" id="t7">
-<input class="tab-radio" type="radio" name="tabs" id="t8">
-<input class="tab-radio" type="radio" name="tabs" id="t9">
-<input class="tab-radio" type="radio" name="tabs" id="t10">
-<div>
-  <div class="app-header">
-    <div class="header-label">Family Trip Planner</div>
-    <div class="header-title">São Miguel, Azores</div>
-    <div class="header-sub">Stories with Vavo — June 2026</div>
-    <div class="header-dates">📅 <span>Jun 6 → Jun 13, 2026</span> · 7 nights · Rabo de Peixe</div>
-  </div>
-  <div class="tab-bar">
-    <label class="tab-label" for="t0">🏠 Home</label>
-    <label class="tab-label" for="t1">✈ Arrival</label>
-    <label class="tab-label" for="t2">🌋 West Side</label>
-    <label class="tab-label" for="t3">🎣 Local Day</label>
-    <label class="tab-label" for="t10">🎂 Birthday</label>
-    <label class="tab-label" for="t4">🏙️ Ponta Delgada</label>
-    <label class="tab-label" for="t5">♨️ Furnas</label>
-    <label class="tab-label" for="t6">🌿 Northeast</label>
-    <label class="tab-label" for="t7">🥾 Hike Day</label>
-    <label class="tab-label" for="t8">📋 Tips</label>
-    <label class="tab-label" for="t9">🌟 More</label>
-  </div>
+<input type="radio" name="t" id="r0" checked>
+<input type="radio" name="t" id="r1">
+<input type="radio" name="t" id="r2">
+<input type="radio" name="t" id="r3">
+<input type="radio" name="t" id="r4">
+<input type="radio" name="t" id="r5">
+<input type="radio" name="t" id="r6">
+<input type="radio" name="t" id="r7">
+<input type="radio" name="t" id="r8">
+<input type="radio" name="t" id="r9">
 
-  <!-- HOME -->
-  <div class="tab-panel" id="p0">
-    <div class="home-card">
-      <div class="home-card-label">Your Base</div>
-      <div class="home-card-name">Canadá dos Mingachos 3</div>
-      <div class="home-card-addr">Rabo de Peixe · 9600-165 São Miguel · Azores</div>
-      <a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank" style="margin-top:10px">Open in Maps</a>
+<div class="app">
+  <div class="hdr">
+    <div class="hdr-top">
+      <div>
+        <div class="hdr-eyebrow">Family Trip · June 2026</div>
+        <div class="hdr-title">São Miguel</div>
+        <div class="hdr-sub">Stories with Vavo · Rabo de Peixe</div>
+      </div>
+      <div class="hdr-badge">Jun 6–13</div>
     </div>
-    <div class="tip"><strong>Weather Strategy</strong>Check spotazores.com every morning. Swap days freely. West Side and Northeast need clear skies. Furnas and Local Day work in any weather.</div>
-    <div class="tip"><strong>The Golden Girls — Vavo &amp; Lynda</strong>Every stop has drop-off points, flat paths, and café waiting options. The minivan strategy: pull to every entrance first, let The Golden Girls out, then park.</div>
-    <div class="sec-label">The Group</div>
-    <div class="stop"><div class="snum nt">👨</div><div class="sbody"><div class="sname">Phil + Deb, 53</div><div class="sdesc">Main drivers and planners. Up for everything.</div></div></div>
-    <div class="stop"><div class="snum ng">👩</div><div class="sbody"><div class="sname">Jessie, 25</div><div class="sdesc">The adventurer — hikes, kayaking, canyoning at every opportunity.</div></div></div>
-    <div class="stop"><div class="snum no">👵</div><div class="sbody"><div class="sname">Mom (Vavo), 86</div><div class="sdesc">Heart of the trip. Rabo de Peixe is home — she leads the Sunday neighbourhood tour.</div></div></div>
-    <div class="stop"><div class="snum nb">👵</div><div class="sbody"><div class="sname">Lynda, 85</div><div class="sdesc">Vavo's companion. Together they are The Golden Girls — every itinerary built for them.</div></div></div>
-    <hr class="div">
-    <div class="sec-label">7 Days at a Glance</div>
-    <div class="toc-row"><div class="toc-day">Sat Jun 6</div><div class="toc-label">Arrival</div><div class="toc-name">Market · Settle in · Shopping run · Dinner at Quinta dos Sabores</div></div>
-    <div class="toc-row"><div class="toc-day">Sun Jun 7</div><div class="toc-label">Local Day</div><div class="toc-name">9AM Mass · Vavo's Neighbourhood Tour · Ribeira Grande · Santa Bárbara · Lagoa do Fogo</div></div>
-    <div class="toc-row"><div class="toc-day">Tue Jun 9</div><div class="toc-label">Northeast ★</div><div class="toc-name">Gorreana · Santa Iria · Caldeirões · Nordeste · Sossego · Madrugada · Arnel</div></div>
-    <div class="toc-row"><div class="toc-day">Wed Jun 10</div><div class="toc-label">PDL · Holiday</div><div class="toc-name">Forte São Brás · Waterfront · Lunch · 2PM tuk tuk · National Day dinner</div></div>
-    <div class="toc-row"><div class="toc-day">Thu Jun 11</div><div class="toc-label">Furnas</div><div class="toc-name">Terra Nostra → Já Se Sabe late lunch → Caldeiras walk</div></div>
-    <div class="toc-row"><div class="toc-day">Mon or Fri</div><div class="toc-label">West Side</div><div class="toc-name">Pico Carvão → Sete Cidades → Mosteiros → Pedras Negras → Poços de São Vicente swim</div></div>
-    <div class="toc-row"><div class="toc-day">Mon or Fri</div><div class="toc-label">Hike AM</div><div class="toc-name">Janela do Inferno — Phil/Deb/Jessie · The Golden Girls rest at home</div></div>
   </div>
-
-  <!-- ARRIVAL -->
-  <div class="tab-panel" id="p1">
-    <div class="day-hdr" style="background:var(--ocean)"><div class="dh-em">✈</div><div><div class="dh-title">Day 1 — Arrival</div><div class="dh-sub">Saturday, June 6, 2026</div><div class="dh-drive">ARRIVE · MARKET · SETTLE IN · LOCAL SHOPS · DINNER</div></div></div>
-    <div class="tip"><strong>Arrival day flow</strong>Market → house → shopping run locally → relax → dinner near home. No need to rush back to Ponta Delgada after settling in.</div>
-    <div class="sec-label">Morning — Airport &amp; Market</div>
-    <div class="stop"><div class="snum nb">1</div><div class="sbody"><div class="sname">Land at João Paulo II Airport (PDL)</div><div class="sdesc">Collect luggage, pick up automatic minivan at rental desk. Book automatic transmission well in advance.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ-QPpnfoqQwsR1yGd6x257gU" target="_blank">Airport</a></div></div>
-    <div class="stop"><div class="snum no">2</div><div class="sbody"><div class="sname">Mercado da Graça — if arriving AM</div><div class="sdesc">Fresh pineapple, cheese, fish, flowers, honey. Saturday 7 AM–2 PM only. Closed Sundays. Flat &amp; indoor. Cash preferred.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJwXF9mMoqQwsRalWxvXa90dQ" target="_blank">Mercado</a><div class="brow"><span class="badge bc">Saturday only · Closes 2 PM</span></div></div></div>
-    <div class="stop"><div class="snum nt">3</div><div class="sbody"><div class="sname">Drive to Rabo de Peixe — settle in</div><div class="sdesc">~30 min north coast road. Unpack, rest, explore the village. The fishing port is a 5-min walk.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank">Home</a></div></div>
-    <div class="sec-label">Afternoon — Local Shopping Run</div>
-    <div class="stop"><div class="snum ng">4</div><div class="sbody"><div class="sname">Pingo Doce — nearest supermarket</div><div class="sdesc">On the road between home and Ribeira Grande. Open Saturday AND Sunday 8:30 AM–9 PM. Large selection, excellent wine section, café inside. Stock up for the week.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJHyxkuiXVXAsRZoUoK6IzEIM" target="_blank">Pingo Doce</a><div class="brow"><span class="badge ball">Open Sat &amp; Sun · Best nearby</span></div></div></div>
-    <div class="stop"><div class="snum ng">5</div><div class="sbody"><div class="sname">Padaria Familiar — local bakery</div><div class="sdesc">Right in Rabo de Peixe village. Opens 6:30 AM daily, 7 AM Sundays. Fresh warm bread with chouriço, pastries. Rated 4.4.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJQ6chtBzUXAsRvzchCBnWWjk" target="_blank">Padaria</a><div class="brow"><span class="badge ball">Early opening · Very local</span></div></div></div>
-    <div class="sec-label">Evening — Dinner Near Home</div>
-    <div class="stop"><div class="snum ng">★</div><div class="sbody"><div class="sname">Quinta dos Sabores — PRIMARY (book now)</div><div class="sdesc">Farm-to-table tasting menu in a beautiful quinta — 5–6 courses, family vineyard wines, peaceful gardens with peacocks. Described as the best meal of the week by many visitors. 5-min drive from the house.</div><div class="sdetail">⚠ CLOSED MONDAYS &amp; SUNDAYS · Cash only · ~€41–53/person · Opens 7:30 PM · Rua Caminho da Selada 10, Rabo de Peixe</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.793,-25.587" target="_blank">Quinta dos Sabores</a><div class="brow"><span class="badge bc">⚠ Book now: +351 917 003 020</span><span class="badge bc">Cash only</span></div></div></div>
-    <div class="stop"><div class="snum no">Alt</div><div class="sbody"><div class="sname">Restaurante Associação Agrícola — backup</div><div class="sdesc">Best Azorean beef steak on the island. Farmers' cooperative. 4.6 Google, 13,600 reviews. Open 7 days including Saturday. Good fallback if Quinta is unavailable.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ2VSABKHWXAsRIrbODPhOHqU" target="_blank">Associação Agrícola</a><div class="brow"><span class="badge ball">Open Sat · Reserve ahead</span></div></div></div>
-    <div class="book"><div class="book-t">⚠ Book Quinta dos Sabores before you fly</div><div class="book-b">+351 917 003 020 · Request Saturday June 6 at 7:30 PM · Cash only · ~€41–53/person</div></div>
+  <div class="tabs">
+    <label class="tab-lbl" for="r0">🏠 Home</label>
+    <label class="tab-lbl" for="r1">✈ Arrival</label>
+    <label class="tab-lbl" for="r2">🎣 Local</label>
+    <label class="tab-lbl" for="r3">🎂 Birthday</label>
+    <label class="tab-lbl" for="r4">🏙️ PDL</label>
+    <label class="tab-lbl" for="r5">♨️ Furnas</label>
+    <label class="tab-lbl" for="r6">🌋 West Side</label>
+    <label class="tab-lbl" for="r7">🥾 Hike</label>
+    <label class="tab-lbl" for="r8">📋 Tips</label>
+    <label class="tab-lbl" for="r9">🌟 More</label>
   </div>
+  <div class="panels">
 
-  <!-- WEST SIDE -->
-  <div class="tab-panel" id="p2">
-    <div class="day-hdr" style="background:#1a4a5c"><div class="dh-em">🌋</div><div><div class="dh-title">West Side — Sete Cidades</div><div class="dh-sub">Monday or Friday · Best clear or partly cloudy</div><div class="dh-drive">DEPART 8:30 AM · ~95 KM · HOME BY 5:30 PM</div></div></div>
-    <div class="tip"><strong>Check spotazores.com first</strong>Fog rolls into the crater and can block all views. If the west is socked in, swap to Furnas or Local Day. Often clears by 10 AM — wait it out.</div>
-    <div class="sec-label">Morning — Viewpoints</div>
-    <div class="tip"><strong>Pedras Negras saved for this afternoon</strong>Passing Capelas/São Vicente on the way west — Pedras Negras and Poços de São Vicente are saved for the end of the day when the afternoon light is far more dramatic.</div>
-    <div class="stop"><div class="snum nt">1</div><div class="sbody"><div class="sname">9:15 AM · Miradouro do Pico do Carvão</div><div class="sdesc">671m elevation. Panoramic views of volcanic cones and both coastlines. Pull-off on ER8-1. Bring jackets — windy. Accessible from car park.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJpYyI08otQwsRm-S7fOdkiCc" target="_blank">Pico do Carvão</a><div class="brow"><span class="badge ball">All ages · Accessible from parking</span></div></div></div>
-    <div class="stop"><div class="snum nt">2</div><div class="sbody"><div class="sname">10:00 AM · Boca do Inferno + Lagoa do Canário</div><div class="sdesc">360° crater panorama — two lagoons plus the Atlantic. 30-sec flat walk. Accessible for all.</div><div class="sdetail">Lagoa do Canário (the "Snapchat Lake") is a 5-min walk from the same car park. Almost everyone misses it. Free, zero detour — don't skip it.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJD22XHQAvQwsRWr4_1LHWVkY" target="_blank">Boca do Inferno</a><div class="brow"><span class="badge ball">All ages · Canário is 5 min from same car park</span></div></div></div>
-    <div class="stop"><div class="snum nt">3</div><div class="sbody"><div class="sname">10:40 AM · Vista do Rei + Monte Palace Ruins</div><div class="sdesc">The iconic twin blue/green lake postcard shot. ⚠ Strict 20-min parking limit — food truck right at car park.</div><div class="sdetail">Monte Palace ruins: 2-min walk from Vista do Rei car park. The abandoned grand hotel on the crater rim — eerie, photogenic, atmospheric. Don't miss this combination stop.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJc_4zOTAuQwsRxpkemDY1UhU" target="_blank">Vista do Rei</a><div class="brow"><span class="badge bc">⚠ 20-min parking limit</span><span class="badge ball">Monte Palace ruins 2 min walk</span></div></div></div>
-    <div class="stop"><div class="snum nt">4</div><div class="sbody"><div class="sname">11:15 AM · Cerrado das Freiras</div><div class="sdesc">The bridge-between-the-lakes photo stop on the descent. Quick 5-min stop.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJseWjDx4uQwsRmJ--o5_VzCc" target="_blank">Cerrado das Freiras</a></div></div>
-    <div class="sec-label">Midday — Sete Cidades Village</div>
-    <div class="stop"><div class="snum no">5</div><div class="sbody"><div class="sname">11:30 AM · Split at the lake</div><div class="sdesc">Jessie: kayak or SUP on the lake. The Golden Girls: café + Igreja das Vitórias church (flat, right by the café).</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJl_D1OtAxQwsRtlCh-wtpeoQ" target="_blank">Sete Cidades</a><div class="brow"><span class="badge ba">Kayak for Jessie</span><span class="badge bs">Café for The Golden Girls</span></div></div></div>
-    <div class="stop"><div class="snum no">6</div><div class="sbody"><div class="sname">12:00 PM · Lunch in Sete Cidades village</div><div class="sdesc">Local restaurants — grilled fish, regional stew. Reserve the day before — fills at noon in June.</div><div class="brow"><span class="badge bc">⚠ Reserve ahead</span></div></div></div>
-    <div class="sec-label">Afternoon — Western Coast</div>
-    <div class="stop"><div class="snum nc">7</div><div class="sbody"><div class="sname">2:05 PM · Mosteiros coastal village</div><div class="sdesc">Dramatic black volcanic rocks meeting the sea. Flat sea wall walk — all ages. Stunning at any time of day.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ2xWu-PYwQwsRCzGkXvL2P-o" target="_blank">Mosteiros</a><div class="brow"><span class="badge ball">Flat coastal path · All ages</span></div></div></div>
-    <div class="stop"><div class="snum nc">8</div><div class="sbody"><div class="sname">3:10 PM · Miradouro das Pedras Negras — Elephant Rock (afternoon)</div><div class="sdesc">The famous volcanic cliff eroded into an elephant's trunk shape. Saved for the afternoon when the light comes from behind — far more dramatic than morning. Right next to Poços de São Vicente.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJSVuyENcsQwsRzou30RM_M7k" target="_blank">📍 Open in Google Maps</a><div class="brow"><span class="badge ball">Afternoon light is superb</span><span class="badge bs">The Golden Girls: car park viewing area</span></div></div></div>
-    <div class="stop"><div class="snum nt">9</div><div class="sbody"><div class="sname">3:30 PM · Poços de São Vicente — Natural Seawater Pools</div><div class="sdesc">Large volcanic rock pools enclosed by basalt walls — calm inside even when the sea is rough. Crystal clear water, fish visible at the sandy bottom. Coastal road access, picnic tables, café nearby.</div><div class="sdetail">⚠ Area adapted for visitors with reduced mobility — The Golden Girls may be able to enjoy the pools too. Check conditions on spotazores.com webcam before leaving home.</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.8056,-25.7297" target="_blank">📍 Open in Google Maps</a><div class="brow"><span class="badge ball">Adapted for reduced mobility</span><span class="badge ball">Café nearby · Picnic tables</span><span class="badge bi">Webcam: spotazores.com</span></div></div></div>
-    <div class="stop"><div class="snum nb">10</div><div class="sbody"><div class="sname">5:25 PM · Arrive home</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank">Home</a></div></div>
-    
-  </div>
-
-  <!-- LOCAL DAY (SUNDAY) -->
-  <div class="tab-panel" id="p3">
-    <div class="day-hdr" style="background:#1e4a3a"><div class="dh-em">🎣</div><div><div class="dh-title">Local Day — Sunday June 7</div><div class="dh-sub">9 AM Mass · Neighbourhood Tour · Ribeira Grande · Santa Bárbara · Lagoa do Fogo</div><div class="dh-drive">PINGO DOCE OPEN · RESTAURANTS ALL OPEN · NO TEA FACTORY</div></div></div>
-    <div class="tip"><strong>Sunday notes</strong>Pingo Doce open 8:30 AM–9 PM. Padaria open 7 AM–noon. All restaurants open. Lagoa do Fogo: June 7 is before the June 15 shuttle restriction — you can drive straight to the viewpoint.</div>
-    <div class="sec-label">Morning — Mass &amp; Neighbourhood Tour</div>
-    <div class="stop"><div class="snum nt">1</div><div class="sbody"><div class="sname">9:00 AM · Igreja do Bom Jesus — Sunday Mass</div><div class="sdesc">Sunday masses: 7 AM · 9 AM · 11 AM · 12 PM. The parish church of the community, built in 1735. A beautiful way to experience Rabo de Peixe on your first Sunday morning.</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.8143,-25.5822" target="_blank">Igreja do Bom Jesus</a><div class="brow"><span class="badge ball">Sunday masses: 7/9/11 AM &amp; noon</span></div></div></div>
-    <div class="stop"><div class="snum nt">2</div><div class="sbody"><div class="sname">10:00 AM · Vavo's Neighbourhood Tour (2 hours)</div><div class="sdesc">Self-guided tour of Rabo de Peixe — Vavo leads the way. Her old neighbourhood, her streets, her community. Two hours at a relaxed pace exploring the village she knows.</div><div class="sdetail">Including: where Uncle Tony got the beating, and where the bulls ran through. No guide needed — Vavo IS the guide.</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.816,-25.582" target="_blank">Rabo de Peixe port</a><div class="brow"><span class="badge ball">Vavo leads · 2 hours · Very personal</span></div></div></div>
-    <div class="stop"><div class="snum nt">3</div><div class="sbody"><div class="sname">12:00 PM · Ribeira Grande town centre</div><div class="sdesc">16th-century town: twin bridges, clock-tower city hall, church. Drive between spots — drop The Golden Girls at each entrance.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJjTB99cvZXAsRoD-Q5L3rAAQ" target="_blank">Ribeira Grande</a><div class="brow"><span class="badge ball">Car-friendly · Drop-off points</span></div></div></div>
-    <div class="sec-label">Midday — Santa Bárbara Lunch</div>
-    <div class="stop"><div class="snum no">4</div><div class="sbody"><div class="sname">1:00 PM · Lunch at Areal de Santa Bárbara</div><div class="sdesc">Café and restaurant right on the stunning 1.2 km north-coast surf beach. Watch the Atlantic waves — one of the best surf beaches in the Azores. Flat access, all ages welcome.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJZceZarjWXAsRjj7Vwcm025s" target="_blank">Santa Bárbara beach</a><div class="brow"><span class="badge ball">Beach café · Flat access · All ages</span></div></div></div>
-    <div class="sec-label">Afternoon — Lagoa do Fogo (Optional)</div>
-    <div class="stop"><div class="snum nb">5</div><div class="sbody"><div class="sname">2:30 PM · Lagoa do Fogo viewpoint (if there's energy)</div><div class="sdesc">Turquoise volcanic crater lake at 575m — one of the most stunning views on the island. Virtually no walking from the car park. Confirmed accessible for reduced mobility. The Golden Girls can enjoy this fully.</div><div class="sdetail">June 7 is before the June 15 shuttle restriction — drive right to the viewpoint freely.</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.762,-25.474" target="_blank">Lagoa do Fogo viewpoint</a><div class="brow"><span class="badge ball">Accessible viewpoint · All ages · Optional</span></div></div></div>
-    <div class="stop"><div class="snum nb">6</div><div class="sbody"><div class="sname">3:50 PM · Arrive home</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank">Home</a></div></div>
-  </div>
-
-  <!-- PONTA DELGADA -->
-  <div class="tab-panel" id="p4">
-    <div class="day-hdr" style="background:#2a3a5a"><div class="dh-em">🏙️</div><div><div class="dh-title">Ponta Delgada — National Day</div><div class="dh-sub">Wednesday, June 10 · Dia de Portugal</div><div class="dh-drive">DEPART 10:30 AM · PARK MARINA ALL DAY · WATERFRONT STROLL · TUK TUK 2PM · DINNER</div></div></div>
-    <div class="tip"><strong>No market today</strong>It's Wednesday + National Day — Mercado da Graça is closed. Restaurants and tourist attractions are all open. Locals are out celebrating — the atmosphere will be wonderful.</div>
-    <div class="tip"><strong>Parking strategy</strong>Park at Portas do Mar marina car park once. Stay all day. The tuk tuk picks up from Portas da Cidade — a 5-min walk from the marina.</div>
-    <div class="sec-label">Morning — Arrive &amp; Explore Waterfront</div>
-
-
-    <div class="sec-label">Midday — Lunch in the City</div>
-    <div class="stop"><div class="snum no">1</div><div class="sbody"><div class="sname">12:30 PM · Lunch at Portas do Mar marina</div><div class="sdesc">Excellent seafood on the waterfront. On a National Holiday, restaurants will be busy with locals celebrating — the energy will be wonderful. Fresh tuna, grilled limpets, Azorean steak.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJlXYKnWfVXAsR07uiXuNBKKM" target="_blank">Portas do Mar Marina</a><div class="brow"><span class="badge bc">⚠ Reserve ahead for National Day</span><span class="badge ball">Drop-off friendly</span></div></div></div>
-    <div class="sec-label">Afternoon — Electric Tuk Tuk Tour</div>
-    <div class="stop"><div class="snum ng">2</div><div class="sbody"><div class="sname">2:00 PM · Electric Tuk Tuk City Tour (3 hours)</div><div class="sdesc">One 6-person electric tuk tuk with a local guide covers the whole city. No walking stress, no parking, no splitting up. Wheelchair accessible. All ages. Custom route.</div><div class="sdetail">The tuk tuk handles cobblestones, navigation, gardens, the pineapple plantation, coastal views — everything. The Golden Girls stay comfortable the entire day. Book Nicolau at Tuk Tuk Azores/OLÁILHA for a private custom route for 5 people.</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.7390,-25.6688" target="_blank">Portas da Cidade pickup</a><div class="brow"><span class="badge bc">⚠ Book before flying</span><span class="badge ball">Nicolau: +351 912 805 464</span><span class="badge ball">Wheelchair accessible · 6-person capacity</span></div></div></div>
-    <div class="sec-label">Evening — National Day Dinner</div>
-    <div class="stop"><div class="snum np">3</div><div class="sbody"><div class="sname">7:00 PM · Dinner — National Day celebration</div><div class="sdesc">Two top picks for a group of 5 on a celebratory National Holiday evening. Both require reservations before flying.</div><div class="sdetail">🥇 TABERNA AÇOR — deeply local Azorean atmosphere, traditional dishes, consistently top-rated. The soul of the city.<br><br>★ ROTAS DA ILHA VERDE — one of the city's most celebrated restaurants, excellent Azorean cuisine, beautiful setting.</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.7415,-25.6621" target="_blank">Taberna Açor area</a><div class="brow"><span class="badge bc">⚠ Reserve before flying · National Day = very busy</span></div></div></div>
-    <div class="book"><div class="book-t">⚠ Book BOTH the tuk tuk AND dinner before you fly</div><div class="book-b">Tuk tuk: Nicolau +351 912 805 464 · Request private tour for 5, June 10<br>Dinner: Taberna Açor or Rotas da Ilha Verde — reservation essential on National Day</div></div>
-  </div>
-
-  <!-- FURNAS -->
-  <div class="tab-panel" id="p5">
-    <div class="day-hdr" style="background:#3a2a1a"><div class="dh-em">♨️</div><div><div class="dh-title">Furnas — The Underground Meal</div><div class="dh-sub">Thursday, June 11 · Any weather</div><div class="dh-drive">DEPART 9:30 AM · CASCATA · TERRA NOSTRA FIRST · JÁ SE SABE LATE LUNCH · CALDEIRAS WALK</div></div></div>
-    <div class="book"><div class="book-t">⚠ Book Já Se Sabe &amp; Terra Nostra before you fly</div><div class="book-b">Já Se Sabe: jasesabe.pt · @jasesaberestaurant · Request 1:00–1:30 PM sitting · Confirm cozido available<br>Terra Nostra: parqueterranostra.com · €17/adult · Bring dark swimwear</div></div>
-    <div class="sec-label">Morning — Terra Nostra</div>
-    <div class="stop"><div class="snum nt">1</div><div class="sbody"><div class="sname">10:30 AM · Parque Terra Nostra — arrive at opening</div><div class="sdesc">12-hectare botanical garden + iron-rich thermal pool at 40°C. €17/adult. ⚠ Bring dark swimwear — iron stains permanently.</div><div class="sdetail">Garden paths flat and wide — The Golden Girls can stroll comfortably while others soak. 600+ camellia varieties, ginkgo forest, bamboo, koi ponds. Beautiful even without the pool.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJDTWRhkUgXQsRH2Ivii7cgVY" target="_blank">Terra Nostra Park</a><div class="brow"><span class="badge bc">⚠ Dark swimwear essential · €17/adult</span><span class="badge ball">Garden flat for The Golden Girls</span></div></div></div>
-    <div class="sec-label">Late Lunch — Já Se Sabe</div>
-    <div class="stop"><div class="snum no">2</div><div class="sbody"><div class="sname">1:00–1:30 PM · Cozido at Já Se Sabe</div><div class="sdesc">The best smaller, more intimate cozido experience in Furnas. Rated 4.5 TripAdvisor (1,054 reviews). €15–20/person. One portion feeds two.</div><div class="sdetail">Pork, beef, chicken, chouriço, blood sausage, cabbage, potatoes — cooked underground by volcanic steam for 6+ hours. Also excellent: feijoada, tuna steak, artisan cheese board, pineapple mousse, chocolate mousse. Largo das 3 Bicas nº5 — right in the village centre near Terra Nostra. ⚠ Book before flying: jasesabe.pt</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.7726,-25.319" target="_blank">Já Se Sabe</a><div class="brow"><span class="badge bc">⚠ jasesabe.pt · Request 1–1:30 PM</span><span class="badge ball">€15–20/person · 1 portion feeds 2</span></div></div></div>
-    <div class="sec-label">Afternoon — Caldeiras Walk</div>
-    <div class="stop"><div class="snum nt">3</div><div class="sbody"><div class="sname">2:30 PM · Post-lunch stroll at Furnas caldeiras</div><div class="sdesc">The volcanic steam vents along the flat paved path. The pots are gone by now but the bubbling, steaming vents are equally fascinating as a post-lunch digestive walk. All ages — The Golden Girls can walk the full loop.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJjxlMLTMhXQsR0pWKcES95rw" target="_blank">Furnas caldeiras</a><div class="brow"><span class="badge ball">Flat paved path · All ages · Great post-lunch walk</span></div></div></div>
-    <div class="stop"><div class="snum nb">4</div><div class="sbody"><div class="sname">3:20 PM · Pico do Ferro viewpoint (optional)</div><div class="sdesc">Best view of Furnas Lake from above. Short drive, 5-min flat walk from parking. All ages.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJPaopYPYgXQsR4St_AScjujE" target="_blank">Pico do Ferro</a><div class="brow"><span class="badge ball">Optional · All ages</span></div></div></div>
-    <div class="stop"><div class="snum np">Opt.</div><div class="sbody"><div class="sname">Evening · Poça da Dona Beija (optional)</div><div class="sdesc">Six open-air thermal pools. Open until 11 PM. Strict timed entry, no refunds. Active group — return after dropping The Golden Girls home.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJl3T_1E8gXQsRd2tDf71HffU" target="_blank">Poça da Dona Beija</a><div class="brow"><span class="badge bc">⚠ pocadonabeija.pt · Until 11 PM</span></div></div></div>
-  </div>
-
-  <!-- NORTHEAST -->
-  <div class="tab-panel" id="p6">
-    <div class="day-hdr" style="background:#1a3a2a"><div class="dh-em">🌿</div><div><div class="dh-title">Northeast — Nordeste</div><div class="dh-sub">Tuesday, June 9 · Clear day best</div><div class="dh-drive">DEPART 8:30 AM · ~130 KM ROUND TRIP · HOME BY 5:15 PM</div></div></div>
-    <div class="tip"><strong>Early start essential</strong>This is the longest day — ~130 km round trip. The drive east along the north coast is extraordinary in itself. Start at 8:30 AM.</div>
-    <div class="sec-label">Morning</div>
-    <div class="stop"><div class="snum ng">1</div><div class="sbody"><div class="sname">8:50 AM · Gorreana Tea Factory</div><div class="sdesc">Europe's oldest working tea plantation (1883). Free entry, tour &amp; tasting. Opens 8 AM weekdays — you'll likely be first. Flat, accessible for all.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJHXPNCC_ZXAsRop-XoC_ZYYg" target="_blank">Gorreana Tea</a><div class="brow"><span class="badge ball">Free · Flat · Accessible</span></div></div></div>
-    <div class="stop"><div class="snum nt">2</div><div class="sbody"><div class="sname">9:55 AM · Miradouro de Santa Iria</div><div class="sdesc">North coast clifftop panoramas. 5-min flat walk from parking. Dramatic green cliffs to the Atlantic.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJxVvtoNzZXAsR1P7oR-WhOt0" target="_blank">Santa Iria</a><div class="brow"><span class="badge ball">5-min walk · All ages</span></div></div></div>
-    <div class="stop"><div class="snum nt">3</div><div class="sbody"><div class="sname">10:35 AM · Ribeira dos Caldeirões Natural Park</div><div class="sdesc">River canyon with waterfalls, stone mills, Macaronesian flora. Flat main path for The Golden Girls. Jessie: book canyoning ahead.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJn2ALZ2_gXAsRfPqyun_6Qus" target="_blank">Ribeira dos Caldeirões</a><div class="brow"><span class="badge ball">Flat path for The Golden Girls</span><span class="badge ba">Canyoning for Jessie — book ahead</span></div></div></div>
-    <div class="sec-label">Midday</div>
-    <div class="stop"><div class="snum no">4</div><div class="sbody"><div class="sname">12:00 PM · Nordeste village &amp; lunch</div><div class="sdesc">Igreja de São Jorge, seven-arch Ponte dos 7 Arcos (1883). Flat village. Local restaurants: fresh grilled fish, no reservation needed.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJRbAlWYgdXQsRjZ4xsiG7B58" target="_blank">Nordeste</a><div class="brow"><span class="badge ball">Flat village · All ages</span></div></div></div>
-    <div class="sec-label">Afternoon — Coastal Viewpoints</div>
-    <div class="stop"><div class="snum np">5</div><div class="sbody"><div class="sname">1:45 PM · Miradouro da Ponta do Sossego</div><div class="sdesc">13,000 m² flower gardens + stunning cliff views. Drive right to the viewpoint edge. All ages.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJpX8njFQcXQsRcGPWj_9RyEs" target="_blank">Ponta do Sossego</a><div class="brow"><span class="badge ball">Drive to viewpoint · All ages</span></div></div></div>
-    <div class="stop"><div class="snum np">6</div><div class="sbody"><div class="sname">2:25 PM · Ponta da Madrugada viewpoint</div><div class="sdesc">Famous sunrise spot — 6 min from Sossego. Gardens, picnic tables, cliff-edge views.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJS9zAiFkcXQsRhMOmLmS6FyA" target="_blank">Ponta da Madrugada</a><div class="brow"><span class="badge ball">All ages · Accessible</span></div></div></div>
-    <div class="stop"><div class="snum nb">7</div><div class="sbody"><div class="sname">3:05 PM · Farol do Arnel lighthouse (1876)</div><div class="sdesc">Active group: descend steep switchback road. The Golden Girls: spectacular view from Miradouro above — no descent needed.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ5X92DnUdXQsRg7Ccqx169dI" target="_blank">Ponta do Arnel</a><div class="brow"><span class="badge ba">Steep descent — active only</span><span class="badge bs">Upper view for The Golden Girls</span></div></div></div>
-    <div class="stop"><div class="snum nb">8</div><div class="sbody"><div class="sname">5:15 PM · Arrive home</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank">Home</a></div></div>
-  </div>
-
-  <!-- HIKE DAY -->
-  <div class="tab-panel" id="p7">
-    <div class="day-hdr" style="background:#1a3a1a"><div class="dh-em">🥾</div><div><div class="dh-title">Hike Day — Janela do Inferno</div><div class="dh-sub">Phil, Deb & Jessie · The Golden Girls rest at home</div><div class="dh-drive">DEPART 8:30 AM · HALF DAY · BACK BY ~1:50 PM</div></div></div>
-    <div class="tip"><strong>The Golden Girls</strong>A perfect slow morning at home. The fishing port is a 5-min walk — the harbour café is lovely for watching the boats over coffee.</div>
-    <div class="hstats">
-      <div class="hstat"><div class="hstat-v">7.5 km</div><div class="hstat-l">Loop distance</div></div>
-      <div class="hstat"><div class="hstat-v">269 m</div><div class="hstat-l">Elevation gain</div></div>
-      <div class="hstat"><div class="hstat-v">2–2.5 hr</div><div class="hstat-l">Hiking time</div></div>
+    <!-- ── HOME ── -->
+    <div class="panel" id="p0">
+      <div class="home-card">
+        <div class="lbl">Your Base</div>
+        <div class="name">Canadá dos Mingachos 3</div>
+        <div class="addr">Rabo de Peixe · 9600-165 São Miguel · Azores</div>
+        <a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank" style="margin-top:10px">📍 Open in Maps</a>
+      </div>
+      <div class="tip"><strong>Weather strategy</strong>Check spotazores.com every morning. Swap West Side and Hike Day based on conditions. West Side needs clear skies. Furnas works in any weather.</div>
+      <div class="tip"><strong>The Golden Girls — Vavo &amp; Lynda</strong>Every stop has drop-off points, flat paths, and café waiting options. The minivan strategy: pull to every entrance first, let them out, then park.</div>
+      <div class="sec">The Group</div>
+      <div style="background:var(--white);border-radius:var(--r);border:1px solid var(--sand-dark);padding:4px 12px;margin-bottom:12px">
+        <div class="person"><div class="person-em">👨</div><div><div class="person-name">Phil</div><div class="person-role">Host, driver &amp; planner · Age 53</div></div><span class="person-badge bt">Up for everything</span></div>
+        <div class="person"><div class="person-em">👩</div><div><div class="person-name">Deb</div><div class="person-role">Co-driver and co-planner · Age 53</div></div><span class="person-badge bt">Up for everything</span></div>
+        <div class="person"><div class="person-em">🎂</div><div><div class="person-name">Jessie</div><div class="person-role">The adventurer · Age 25 · Birthday June 9!</div></div><span class="person-badge" style="background:var(--purple-lt);color:var(--purple)">Active</span></div>
+        <div class="person"><div class="person-em">👵</div><div><div class="person-name">Mom (Vavo)</div><div class="person-role">Heart of the trip · Age 86</div></div><span class="person-badge bo">The Golden Girls</span></div>
+        <div class="person"><div class="person-em">👵</div><div><div class="person-name">Lynda</div><div class="person-role">Vavo's companion · Age 85</div></div><span class="person-badge bo">The Golden Girls</span></div>
+      </div>
+      <div class="sec">8 Days at a Glance</div>
+      <div style="background:var(--white);border-radius:var(--r);border:1px solid var(--sand-dark);padding:8px 12px;margin-bottom:12px">
+        <div class="toc-row"><div class="toc-date">Sat Jun 6</div><div class="toc-day">Arrival</div><div class="toc-desc">Market · Settle in · Shops · Quinta dos Sabores dinner</div></div>
+        <div class="toc-row"><div class="toc-date">Sun Jun 7</div><div class="toc-day">Local Day</div><div class="toc-desc">9AM Mass · Vavo's tour · Ribeira Grande · Santa Bárbara</div></div>
+        <div class="toc-row"><div class="toc-date">Mon Jun 8</div><div class="toc-day">West or Hike</div><div class="toc-desc">West Side (clear day) OR Janela do Inferno hike</div></div>
+        <div class="toc-row"><div class="toc-date">Tue Jun 9</div><div class="toc-day">🎂 Birthday</div><div class="toc-desc">Salto do Cabrito · Caldeira Velha 2:30PM · Birthday dinner</div></div>
+        <div class="toc-row"><div class="toc-date">Wed Jun 10</div><div class="toc-day">PDL · Holiday</div><div class="toc-desc">National Day · Tuk tuk tour · Dinner in city</div></div>
+        <div class="toc-row"><div class="toc-date">Thu Jun 11</div><div class="toc-day">Furnas</div><div class="toc-desc">Terra Nostra · Já Se Sabe cozido · Caldeiras walk</div></div>
+        <div class="toc-row"><div class="toc-date">Fri Jun 12</div><div class="toc-day">West or Hike</div><div class="toc-desc">Whichever wasn't done Monday</div></div>
+        <div class="toc-row"><div class="toc-date">Sat Jun 13</div><div class="toc-day">Departure</div><div class="toc-desc">Return minivan · Airport · Fly home</div></div>
+      </div>
+      <div class="tip gold"><strong>Trip Map</strong>Import the KML file into Google My Maps to see all stops colour-coded by day with full descriptions and map links.</div>
     </div>
-    <div class="tip"><strong>Trail notes</strong>Official PRC route, yellow/red blazes. 2,000+ AllTrails reviews. Download PRC37 SMI OFFLINE before leaving — no signal on trail. Walk counterclockwise.</div>
-    <div class="sec-label">The Day</div>
-    <div class="stop"><div class="snum nb">1</div><div class="sbody"><div class="sname">9:05 AM · Remédios trailhead</div><div class="sdesc">Food truck for coffee and breakfast. Free parking and toilets on site.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJdQyZ4NspXQsReD5DiiMU85k" target="_blank">Janela do Inferno trailhead</a><div class="brow"><span class="badge ball">Food truck · Free parking · Toilets</span></div></div></div>
-    <div class="stop"><div class="snum ng">2</div><div class="sbody"><div class="sname">9:15 AM · Trail begins — farmland section</div><div class="sdesc">Cow pastures with views toward the south coast. Walk counterclockwise.</div></div></div>
-    <div class="stop"><div class="snum nt">3</div><div class="sbody"><div class="sname">10:15 AM · THE TUNNELS — headlamp essential!</div><div class="sdesc">Four ancient dark aqueduct tunnels. Completely walkable but a headlamp is non-negotiable.</div><div class="brow"><span class="badge bc">⚠ HEADLAMP NON-NEGOTIABLE</span></div></div></div>
-    <div class="stop"><div class="snum nt">4</div><div class="sbody"><div class="sname">10:45 AM · Janela do Inferno — Window to Hell</div><div class="sdesc">Vertical rock face with water bursting from a cavity. Crystal clear lagoon at the base with tiny newts. Sit, eat, take it in.</div><div class="brow"><span class="badge ball">The destination — worth every step</span></div></div></div>
-    <div class="stop"><div class="snum no">5</div><div class="sbody"><div class="sname">12:25 PM · Lunch in Vila Franca do Campo</div><div class="sdesc">Good local seafood on the south coast waterfront. Casual, inexpensive, excellent.</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.7166,-25.4258" target="_blank">Vila Franca do Campo</a></div></div>
-    <div class="stop"><div class="snum nb">6</div><div class="sbody"><div class="sname">1:50 PM · Arrive home — back with The Golden Girls</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank">Home</a></div></div>
-    <hr class="div">
-    <div class="sec-label">Pack List</div>
-    <div class="stop"><div class="snum nb">✓</div><div class="sbody"><div class="sname">Headlamp or flashlight</div><div class="sdesc">Essential for the tunnels. Not optional under any circumstances.</div></div></div>
-    <div class="stop"><div class="snum nb">✓</div><div class="sbody"><div class="sname">Waterproof hiking boots + extra socks</div><div class="sdesc">The aqueduct channel has water — your feet will get wet.</div></div></div>
-    <div class="stop"><div class="snum nb">✓</div><div class="sbody"><div class="sname">Rain jacket + warm layer + water + snacks</div><div class="sdesc">Temperature drops in the forest. No facilities on trail.</div></div></div>
-    <div class="stop"><div class="snum nb">✓</div><div class="sbody"><div class="sname">AllTrails PRC37 SMI — downloaded offline</div><div class="sdesc">No phone signal on trail. Download before leaving the house.</div></div></div>
-  </div>
 
-  <!-- TIPS -->
-  <div class="tab-panel" id="p8">
-    <div class="sec-label" style="margin-top:0">Book Before You Fly</div>
-    <div class="book"><div class="book-t">⚠ Quinta dos Sabores — Arrival dinner</div><div class="book-b">+351 917 003 020 · Saturday June 6 7:30 PM · Cash only · ~€41–53/person · Closed Mon &amp; Sun</div></div>
-    <div class="book"><div class="book-t">⚠ Já Se Sabe — Furnas cozido</div><div class="book-b">jasesabe.pt · @jasesaberestaurant · Request 1:00–1:30 PM · Confirm cozido available · €15–20/person</div></div>
-    <div class="book"><div class="book-t">⚠ Terra Nostra Park — thermal pool</div><div class="book-b">parqueterranostra.com · €17/adult · Bring dark swimwear · Hours 10:30 AM–4:30 PM</div></div>
-    <div class="book"><div class="book-t">⚠ Caldeira Velha hot springs</div><div class="book-b">caldeiravelhatickets.com · 100 people per 90-min slot · Sells out in June</div></div>
-    <div class="book"><div class="book-t">⚠ Gruta do Carvão — lava cave</div><div class="book-b">+351 961 397 080 · grutadocarvao@amigosdosacores.pt · Request 4 PM slot · Max 15</div></div>
-    <div class="book"><div class="book-t">⚠ Tuk tuk — Ponta Delgada June 10</div><div class="book-b">Nicolau: +351 912 805 464 · Private tour for 5 · National Day · Wheelchair accessible</div></div>
-    <div class="book"><div class="book-t">⚠ Dinner PDL — Taberna Açor or Rotas da Ilha Verde</div><div class="book-b">Book direct · National Day June 10 — fills early · Group of 5</div></div>
-    <div class="book"><div class="book-t">⚠ Poça da Dona Beija (optional)</div><div class="book-b">pocadonabeija.pt · Until 11 PM · Strict timed entry · No refunds</div></div>
-    <hr class="div">
-    <div class="sec-label">Dinner Near Home — Rabo de Peixe</div>
-    <div class="guide"><div class="gstar">★★★★★ 4.7/5 · Best meal of the week for many visitors</div><div class="gname">Quinta dos Sabores (PRIMARY)</div><div class="gbody">Farm-to-table tasting menu, 5–6 courses, family vineyard wines. Walk the gardens with peacocks before dinner. ⚠ Closed Mondays &amp; Sundays. Cash only. Ring bell to enter. Rua Caminho da Selada 10.</div><div class="gurl">+351 917 003 020 · ~€41–53/person · Opens 7:30 PM</div></div>
-    <div class="guide"><div class="gstar">★★★★☆ 4.6 Google · 13,600 reviews</div><div class="gname">Restaurante Associação Agrícola (BACKUP)</div><div class="gbody">Best Azorean beef steak on the island. Farmers' cooperative. Open 7 days. Good fallback if Quinta is unavailable. Reserve ahead — rammed on weeknights.</div><div class="gurl">+351 296 490 001 · Open noon–10 PM daily</div></div>
-    <div class="guide"><div class="gstar">★★★★☆ 4.4 TripAdvisor · 4.5 Restaurant Guru</div><div class="gname">Restaurante O Pescador</div><div class="gbody">Fresh seafood focus. Signature cataplana, grilled fish, excellent service. ⚠ Closed Sundays.</div><div class="gurl">+351 925 105 405 · Mon–Sat 10:30 AM–10 PM</div></div>
-    <hr class="div">
-    <div class="sec-label">Local Private Tour Guides</div>
-    <div class="guide"><div class="gstar">★★★★★</div><div class="gname">Flávio Ponte — São Miguel Exclusive Tours</div><div class="gbody">Priced per vehicle — great value for 5. Mixed-age and elderly specialist.</div><div class="gurl">saomiguelexclusivetours.com</div></div>
-    <div class="guide"><div class="gstar">★★★★★</div><div class="gname">João — Pure Azores</div><div class="gbody">Most mentioned guide name on the island. Warm, knowledgeable, funny.</div><div class="gurl">pureazores.com</div></div>
-    <div class="guide"><div class="gstar">★★★★★</div><div class="gname">Filipe — Azores By Locals</div><div class="gbody">Private Jeep &amp; van options. Weather-adaptive. Great family reviews.</div><div class="gurl">azoresbylocals.com</div></div>
-    <hr class="div">
-    <div class="sec-label">Practical Tips</div>
-    <div class="tip"><strong>Cash &amp; Cards</strong>Cards at hotels, car rental, larger restaurants, supermarkets. Carry €200–300 cash for small eateries, bars, market, food trucks. Quinta dos Sabores: cash only. Multibanco ATMs only — avoid Euronet. Always choose Euros not Canadian dollars.</div>
-    <div class="tip"><strong>Dark swimwear</strong>Terra Nostra and Caldeira Velha iron-rich water permanently stains light swimwear. Pack old dark suits for these days.</div>
-    <div class="tip"><strong>Bread basket warning</strong>Restaurants bring bread/olives/cheese unordered — if you eat them, you're charged. Say "não obrigado" if unwanted.</div>
-    <div class="tip"><strong>June weather</strong>Average 18–21°C. Occasional showers even on sunny days. Keep a rain jacket in the van. Hydrangeas in full bloom in June — one of the most beautiful times.</div>
-    <div class="tip"><strong>Sundays</strong>Pingo Doce open 8:30 AM–9 PM. Padaria Familiar open 7 AM–noon. All restaurants open. Mercado da Graça closed.</div>
-    <div class="tip"><strong>Shopping near home</strong>Pingo Doce (supermarket): on the road to Ribeira Grande, open 7 days. Padaria Familiar: in Rabo de Peixe village, opens 6:30 AM. Wine: Pingo Doce and Continente both have excellent selections.</div>
-    <div class="sec-label">Essential Apps</div>
-    <div class="app-link"><div class="app-link-icon">📡</div><div><div class="app-link-name">spotazores.com</div><div class="app-link-desc">Live webcams at every major viewpoint. Check EVERY morning before deciding the day.</div></div></div>
-    <div class="app-link"><div class="app-link-icon">🗺️</div><div><div class="app-link-name">AllTrails — PRC37 SMI</div><div class="app-link-desc">Download Janela do Inferno offline before the hike. No signal on trail.</div></div></div>
-    <div class="app-link"><div class="app-link-icon">🌊</div><div><div class="app-link-name">tideschart.com</div><div class="app-link-desc">Check tides for Mosteiros the night before the West Side day — Ferraria pools low tide only.</div></div></div>
-    <div class="app-link"><div class="app-link-icon">🌬️</div><div><div class="app-link-name">Windy / Windguru</div><div class="app-link-desc">Most accurate Azores weather forecasts. More reliable than general apps.</div></div></div>
-  </div>
+    <!-- ── ARRIVAL ── -->
+    <div class="panel" id="p1">
+      <div class="day-hdr" style="background:var(--navy)">
+        <div class="eyebrow">Day 1</div>
+        <div class="title">✈ Arrival Day</div>
+        <div class="drive">Saturday, June 6 · Market → Settle in → Dinner</div>
+      </div>
+      <div class="book"><div class="book-title">⚠ Book Quinta dos Sabores before you fly</div><div class="book-body">+351 917 003 020 · Sat Jun 6 at 7:30 PM · Cash only · Closed Mon &amp; Sun · ~€41–53/person</div></div>
+      <div class="sec">Morning</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy-mid)"></div><div class="stop-body"><div class="stop-time">AM · Land</div><div class="stop-name">João Paulo II Airport (PDL)</div><div class="stop-desc">Collect luggage and pick up the automatic minivan. Book auto transmission well in advance.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ-QPpnfoqQwsR1yGd6x257gU" target="_blank">📍 Airport</a></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--gold)"></div><div class="stop-body"><div class="stop-time">~10:00 AM</div><div class="stop-name">Mercado da Graça — Ponta Delgada</div><div class="stop-desc">Fresh pineapple, cheese, fish, flowers, honey. Saturday 7 AM–2 PM only. Flat &amp; indoor. Cash preferred. Don't miss the Azorean pineapple.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJwXF9mMoqQwsRalWxvXa90dQ" target="_blank">📍 Mercado</a><div class="badges"><span class="badge bc">Saturday only · Closes 2 PM</span><span class="badge bo">Cash preferred</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">~11:30 AM</div><div class="stop-name">Drive to Rabo de Peixe — Home</div><div class="stop-desc">~30 min north coast road. Settle in, unpack, relax. The fishing port is a 5-min walk.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank">📍 Home</a></div></div>
+      <div class="sec">Afternoon — Local Shopping</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">~2:00 PM</div><div class="stop-name">Pingo Doce — Nearest Supermarket</div><div class="stop-desc">On the road between home and Ribeira Grande. Open Saturday AND Sunday 8:30 AM–9 PM. Large selection, excellent wine section, café inside.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJHyxkuiXVXAsRZoUoK6IzEIM" target="_blank">📍 Pingo Doce</a><div class="badges"><span class="badge bg">Open Sat &amp; Sun · Stock up for the week</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">~2:30 PM</div><div class="stop-name">Padaria Familiar — Local Bakery</div><div class="stop-desc">Right in Rabo de Peixe village. Opens 6:30 AM daily, 7 AM Sundays. Fresh warm bread with chouriço, pastries. Rated 4.4.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJQ6chtBzUXAsRvzchCBnWWjk" target="_blank">📍 Padaria</a></div></div>
+      <div class="sec">Evening — Dinner Near Home</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">7:30 PM ★ PRIMARY</div><div class="stop-name">Quinta dos Sabores</div><div class="stop-desc">Farm-to-table tasting menu in a beautiful quinta — 5–6 courses, family vineyard wines, peacock gardens. Multiple visitors call it the best meal of their week. Ring the bell on the left to enter — door is locked.</div><div class="stop-detail">⚠ CLOSED Mondays &amp; Sundays · Cash only · ~€41–53/person · Opens 7:30 PM · Rua Caminho da Selada 10</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJc7giXDrUXAsRZfVO1wxWNHM" target="_blank">📍 Quinta dos Sabores</a><div class="badges"><span class="badge bc">⚠ +351 917 003 020 · Cash only</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">Alt 7:30 PM · BACKUP</div><div class="stop-name">Restaurante Associação Agrícola</div><div class="stop-desc">Best Azorean beef steak on the island — Bife à 'Associação'. Farmers' cooperative. 4.6 Google, 13,600 reviews. Open 7 days. Also Jessie's birthday dinner venue on June 9.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ2VSABKHWXAsRIrbODPhOHqU" target="_blank">📍 Associação Agrícola</a><div class="badges"><span class="badge bt">Open Sat &amp; Sun · Reserve ahead · +351 296 490 001</span></div></div></div>
+    </div>
 
-  <!-- MORE TO CONSIDER -->
-  <div class="tab-panel" id="p9">
-    <div class="day-hdr" style="background:var(--ocean)"><div class="dh-em">🌟</div><div><div class="dh-title">Other Things to Consider</div><div class="dh-sub">Swap in, add on, or keep in your back pocket</div><div class="dh-drive">FOR EVERYONE · MOSTLY ACTIVE · WHALE WATCHING</div></div></div>
-    <div class="sec-label">For Everyone — Accessible or Easy</div>
-    <div class="stop"><div class="snum nt">1</div><div class="sbody"><div class="sname">Furnas Lake Walk</div><div class="sdesc">Flat 2-hour circular loop around the lake. Chapel of Nossa Senhora das Vitórias, caldeiras, forest. No elevation. The Golden Girls can do the whole loop. Add to Furnas day.</div><div class="brow"><span class="badge ball">Flat loop · All ages · Add to Furnas</span></div></div></div>
-    <div class="stop"><div class="snum nt">2</div><div class="sbody"><div class="sname">Caloura Natural Pool</div><div class="sdesc">Sheltered south coast ocean pool, calm and crystal-clear. Café above. The Golden Girls: clifftop café. Active group: swim. Add to a south coast day.</div><div class="brow"><span class="badge bs">Café for The Golden Girls</span><span class="badge ba">Swimming for active group</span></div></div></div>
-    <div class="stop"><div class="snum nt">3</div><div class="sbody"><div class="sname">Furnas Lake by Rowboat</div><div class="sdesc">Gentle paddle to the lakeside caldeiras and the chapel. No physical demands. Good relaxed post-cozido option if the weather is warm.</div><div class="brow"><span class="badge ball">All ages · Very gentle</span></div></div></div>
-    <div class="sec-label">Mostly Active</div>
-    <div class="stop"><div class="snum nc">4</div><div class="sbody"><div class="sname">Ilhéu de Vila Franca do Campo</div><div class="sdesc">Sunken volcanic crater swimming pool 500m off the south coast. ⚠ Closed for bathing in 2025 — confirm 2026 access first. 400 visitors/day limit. The Golden Girls: Vila Franca village cafés.</div><div class="brow"><span class="badge bc">⚠ Confirm 2026 access · Book early</span></div></div></div>
-    <div class="stop"><div class="snum nc">5</div><div class="sbody"><div class="sname">Lagoa do Congro — Hidden Lake</div><div class="sdesc">Hidden vivid-green crater lake, 40-min forest descent. Almost unknown. Remarkable silence. 2–3 hours. The Golden Girls wait in Vila Franca village.</div><div class="brow"><span class="badge ba">Medium difficulty · 2–3 hrs</span></div></div></div>
-    <div class="stop"><div class="snum nc">6</div><div class="sbody"><div class="sname">Salto do Prego Waterfall</div><div class="sdesc">Spectacular 40m cascade in a remote gorge. Levada walk, river crossings, ~3 hours. Faial da Terra trailhead. The Golden Girls: village + beach.</div><div class="brow"><span class="badge ba">Medium difficulty · ~3 hrs</span></div></div></div>
-    <div class="stop"><div class="snum nc">7</div><div class="sbody"><div class="sname">Buggy / ATV — Sete Cidades crater</div><div class="sdesc">Guided off-road buggy into the crater — viewpoints no car can reach. 2–3 hours. The Golden Girls stay in the village café.</div><div class="brow"><span class="badge ba">~€45–65/person · 2–3 hrs</span></div></div></div>
-    <div class="stop"><div class="snum nc">8</div><div class="sbody"><div class="sname">Swim with Wild Dolphins</div><div class="sdesc">Small group (max 8) entering the water with wild dolphins. Life-changing. ~2.5 hours. Futurismo or Terra Azul. Confident ocean swimmers only.</div><div class="brow"><span class="badge bc">~€175/person · Book ahead</span></div></div></div>
-    <hr class="div">
-    <div class="sec-label">🐋 Whale Watching — Full Breakdown</div>
-    <div class="tip"><strong>Best launch point: Rabo de Peixe</strong>Futurismo departs from Clube Naval de Rabo de Peixe — a 5-minute walk from your house. The north coast is an official Sperm Whale Sanctuary. Whales swim closest to shore here. 98% sighting rate.</div>
-    <div class="tip"><strong>What you might see in June</strong>Sperm whales (resident year-round) · Common &amp; bottlenose dolphins · Blue &amp; fin whales (migration) · Turtles. Prime season — calmer ocean, peak species diversity.</div>
-    <div class="guide"><div class="gstar">★★★★★ 4.7 · YOUR DOORSTEP · Futurismo</div><div class="gname">🥇 Futurismo — Rabo de Peixe (Best option)</div><div class="gbody">Founded 1990. Departs Clube Naval de Rabo de Peixe — 5-min walk from home. Marine biologists. Max 16. 3 hours. 98% success rate. Catamaran option available — better for The Golden Girls if they join. North coast = sperm whale sanctuary = closest to shore.</div><div class="gurl">futurismo.pt · +351 967 805 101 · ~€68–82/person · Departs 8:30 AM</div></div>
-    <div class="guide"><div class="gstar">★★★★★ TripAdvisor #1 · Terra Azul</div><div class="gname">Terra Azul — Vila Franca do Campo</div><div class="gbody">Operating since 2001. Marine biologists. Zodiac max 12. 98% sighting rate. Also: Swim with Dolphins. ~40 min from home.</div><div class="gurl">azoreswhalewatch.com · +351 913 453 030 · ~€65–75/person</div></div>
-    <div class="guide"><div class="gstar">★★★★☆ 4.7 GYG · OceanEye</div><div class="gname">OceanEye Azores — Vila Franca</div><div class="gbody">Smaller operator. Zodiac RIB, max 12. 4-hour tours. Free rebooking if no animals seen.</div><div class="gurl">oceaneye.pt · ~€68/person</div></div>
-    <div class="book"><div class="book-t">⚠ Book whale watching before you fly</div><div class="book-b">June is peak season — zodiac tours sell out. Futurismo Rabo de Peixe: futurismo.pt · +351 967 805 101 · Ask for North Coast departure · Confirm catamaran availability for The Golden Girls</div></div>
-  </div>
-</div>
+    <!-- ── LOCAL DAY ── -->
+    <div class="panel" id="p2">
+      <div class="day-hdr" style="background:#1E4A3A">
+        <div class="eyebrow">Sunday, June 7</div>
+        <div class="title">🎣 Local Day</div>
+        <div class="drive">9AM Mass → Vavo's Tour → Ribeira Grande → Santa Bárbara → Lagoa do Fogo</div>
+      </div>
+      <div class="tip"><strong>Gentle Sunday</strong>Pingo Doce open 8:30 AM–9 PM. Padaria open 7 AM–noon. All restaurants open. No rushing — Vavo leads the way.</div>
+      <div class="sec">Morning</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy)"></div><div class="stop-body"><div class="stop-time">9:00 AM</div><div class="stop-name">Igreja do Bom Jesus — 9 AM Sunday Mass</div><div class="stop-desc">The parish church of Rabo de Peixe, built in the 18th century. Sunday masses: 7 AM · 9 AM · 11 AM · 12 PM. The heart of the community.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJJdItIw_UXAsRe6qNglR8YKk" target="_blank">📍 Igreja do Bom Jesus</a><div class="badges"><span class="badge bt">Masses: 7 · 9 · 11 AM &amp; noon</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">10:00 AM · 2 hours</div><div class="stop-name">Vavo's Neighbourhood Tour — Self-Guided</div><div class="stop-desc">Mom's old neighbourhood. Two hours at a relaxed pace exploring the village she knows. Vavo IS the guide — including where Uncle Tony got the beating, and where the bulls ran through.</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.816345,-25.582886" target="_blank">📍 Rabo de Peixe port</a><div class="badges"><span class="badge bg">Vavo leads · 2 hours · Very personal</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">12:00 PM</div><div class="stop-name">Ribeira Grande Town Centre</div><div class="stop-desc">16th-century town: twin bridges, clock-tower city hall. Drive between spots — drop The Golden Girls at each entrance.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJjTB99cvZXAsRoD-Q5L3rAAQ" target="_blank">📍 Ribeira Grande</a></div></div>
+      <div class="sec">Midday — Santa Bárbara Lunch</div>
+      <div class="stop"><div class="stop-bar" style="background:#1E4A3A"></div><div class="stop-body"><div class="stop-time">~1:15 PM · 90 min</div><div class="stop-name">Lunch at Areal de Santa Bárbara</div><div class="stop-desc">Café and restaurant right on the stunning 1.2 km north-coast surf beach. Watch the Atlantic waves. Flat beach access. All ages.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJZceZarjWXAsRjj7Vwcm025s" target="_blank">📍 Santa Bárbara beach</a><div class="badges"><span class="badge bg">Beach café · Flat access · All ages</span></div></div></div>
+      <div class="sec">Afternoon — Lagoa do Fogo (Optional)</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy-mid)"></div><div class="stop-body"><div class="stop-time">~3:00 PM · Optional</div><div class="stop-name">Miradouro da Lagoa do Fogo</div><div class="stop-desc">Turquoise volcanic crater lake at 575m. Virtually no walking from the car park. Confirmed accessible for reduced mobility. The Golden Girls can enjoy this fully.</div><div class="stop-detail">June 7 is before the June 15 shuttle restriction — drive right here freely.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJGyTWUOTXXAsRb_ZmVjkxA9A" target="_blank">📍 Lagoa do Fogo viewpoint</a><div class="badges"><span class="badge bt">Optional · Accessible · All ages · Drive freely before Jun 15</span></div></div></div>
+    </div>
+
+    <!-- ── BIRTHDAY ── -->
+    <div class="panel" id="p3">
+      <div class="bday-banner">
+        <div class="em">🎂</div>
+        <h2>Jessie's Birthday</h2>
+        <p>Tuesday, June 9, 2026</p>
+      </div>
+      <div class="book"><div class="book-title">⚠ Two timed bookings today</div><div class="book-body">Salto do Cabrito: 9:00 AM BOOKED — confirm with SPLASH Azores · João &amp; Gonçalo<br>Caldeira Velha: caldeiravelhatickets.com · Book 2:30 PM slot June 9 · Dark swimwear essential<br>Dinner: Associação Agrícola · +351 296 490 001 · Reserve for June 9 evening</div></div>
+      <div class="sec">Morning — Canyoning · Phil, Deb &amp; Jessie</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--purple)"></div><div class="stop-body"><div class="stop-time">8:30 AM · Depart</div><div class="stop-name">Phil, Deb &amp; Jessie head out</div><div class="stop-desc">The Golden Girls stay home — a relaxed Tuesday morning at Rabo de Peixe.</div><div class="badges"><span class="badge bo">The Golden Girls: relaxed morning at home</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--purple)"></div><div class="stop-body"><div class="stop-time">9:00 AM · ~2 hours</div><div class="stop-name">🎂 Salto do Cabrito Canyoning</div><div class="stop-desc">Emerald green canyon walls, crystal-clear river. Jumps, slides, rappelling, scrambling. João &amp; Gonçalo provide all equipment, safety briefing, photos &amp; video. Opt-out routes available at every step.</div><div class="stop-detail">Meeting point: Salto do Cabrito parking lot, Ribeira Grande. Guides await in white Ford van.</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.795807,-25.497944" target="_blank">📍 Salto do Cabrito</a><div class="badges"><span class="badge" style="background:var(--purple-lt);color:var(--purple)">Tour booked 9:00 AM</span><span class="badge bg">Photos &amp; video included</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy-mid)"></div><div class="stop-body"><div class="stop-time">~11:15 AM</div><div class="stop-name">Pick up The Golden Girls</div><div class="stop-desc">Drive back to Rabo de Peixe (~20 min). Pick up Vavo &amp; Lynda, then everyone heads to birthday lunch together.</div></div></div>
+      <div class="sec">Midday — Birthday Lunch Together</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--gold)"></div><div class="stop-body"><div class="stop-time">~12:00 PM · 90 min</div><div class="stop-name">Birthday Lunch — Whole Group</div><div class="stop-desc">Head to Ribeira Grande area for a relaxed birthday lunch. A good local restaurant where everyone is comfortable. Ask your accommodation host for a recommendation near Caldeira Velha.</div><div class="badges"><span class="badge bo">All together · No rush · 🎂 Birthday lunch</span></div></div></div>
+      <div class="sec">Afternoon — Caldeira Velha</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">2:30 PM · 90 min booked</div><div class="stop-name">Caldeira Velha Hot Springs</div><div class="stop-desc">Rainforest thermal pools on the slope of Fogo volcano. Iron-rich water at ~35–37°C. Phil, Deb &amp; Jessie: soak in the thermal pools. The Golden Girls: accessible Environmental Interpretation Centre.</div><div class="stop-detail">⚠ BRING DARK SWIMWEAR — iron water permanently stains light-coloured swimwear. €10/adult.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJIY7knL7XXAsRPSvliPHnf8o" target="_blank">📍 Caldeira Velha</a><div class="badges"><span class="badge bc">⚠ Book 2:30 PM: caldeiravelhatickets.com</span><span class="badge bg">The Golden Girls: Interpretation Centre</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">~4:00 PM</div><div class="stop-name">Drive home · Rest · Get ready</div><div class="stop-desc">~20 min drive home. Rest, freshen up, celebrate before the birthday dinner.</div></div></div>
+      <div class="sec">Evening — Birthday Dinner 🎂</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--purple)"></div><div class="stop-body"><div class="stop-time">~7:00 PM ★</div><div class="stop-name">Birthday Dinner — Restaurante Associação Agrícola</div><div class="stop-desc">Best Azorean beef steak on the island — Bife à 'Associação': local beef in white wine and garlic sauce, topped with a fried egg and pickled red pepper. Farmers' cooperative. 4.6 Google, 13,600 reviews. ~5 min from home.</div><div class="stop-detail">Consider ordering the Tomahawk to share. Mention it's a birthday when reserving.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ2VSABKHWXAsRIrbODPhOHqU" target="_blank">📍 Associação Agrícola</a><div class="badges"><span class="badge bc">⚠ +351 296 490 001 · Open Tuesdays ✓</span><span class="badge" style="background:var(--purple-lt);color:var(--purple)">🎂 Happy Birthday Jessie!</span></div></div></div>
+    </div>
+
+    <!-- ── PONTA DELGADA ── -->
+    <div class="panel" id="p4">
+      <div class="day-hdr" style="background:#2A3A5A">
+        <div class="eyebrow">Wednesday, June 10 · Dia de Portugal</div>
+        <div class="title">🏙️ Ponta Delgada</div>
+        <div class="drive">Depart 10:30 AM · Park marina all day · Tuk tuk 2 PM · Dinner</div>
+      </div>
+      <div class="tip"><strong>No market today</strong>Wednesday + National Day — Mercado da Graça closed. Restaurants and tourist sites all open. Locals celebrating — wonderful atmosphere. Park at marina once and stay all day.</div>
+      <div class="sec">Morning — Arrive &amp; Waterfront</div>
+      <div class="stop"><div class="stop-bar" style="background:#2A3A5A"></div><div class="stop-body"><div class="stop-time">10:30 AM · Depart</div><div class="stop-name">Depart Rabo de Peixe — Park at Marina</div><div class="stop-desc">~30 min to Ponta Delgada. Park at Portas do Mar marina car park for the whole day. Explore the wide, flat mosaic waterfront promenade on arrival — National Day atmosphere is wonderful.</div><div class="badges"><span class="badge bn">Park at marina all day</span></div></div></div>
+      <div class="sec">Midday — Lunch</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy-mid)"></div><div class="stop-body"><div class="stop-time">12:30 PM · 90 min</div><div class="stop-name">Lunch at Portas do Mar Marina</div><div class="stop-desc">Excellent seafood on the waterfront. On a National Holiday, restaurants will be lively with locals celebrating. Fresh tuna, grilled limpets, Azorean steak.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJlXYKnWfVXAsR07uiXuNBKKM" target="_blank">📍 Portas do Mar Marina</a><div class="badges"><span class="badge bc">⚠ Reserve ahead — National Holiday = busy</span><span class="badge bt">Drop-off friendly</span></div></div></div>
+      <div class="sec">Afternoon — Electric Tuk Tuk Tour</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">2:00 PM · 3 hours</div><div class="stop-name">Electric Tuk Tuk City Tour — Whole Group</div><div class="stop-desc">One 6-person electric tuk tuk with a local guide covers the whole city. No walking stress, no parking, no splitting up. Wheelchair accessible. Completely customisable route. The Golden Girls stay comfortable all day.</div><div class="stop-detail">Book Nicolau at Tuk Tuk Azores/OLÁILHA for a private custom route for 5. Pickup from Portas da Cidade (5-min walk from marina).</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJCfeCgTbVXAsRKNpwMcnCsOw" target="_blank">📍 Portas da Cidade pickup</a><div class="badges"><span class="badge bc">⚠ Book: Nicolau +351 912 805 464</span><span class="badge bg">Wheelchair accessible · 6-person</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">5:00 PM</div><div class="stop-name">Tuk tuk ends — free time</div><div class="stop-desc">Wander, find a café, explore before dinner.</div></div></div>
+      <div class="sec">Evening — National Day Dinner</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--purple)"></div><div class="stop-body"><div class="stop-time">7:00 PM</div><div class="stop-name">Dinner — National Day Celebration</div><div class="stop-desc">Two top picks — both open Wednesday, both require advance reservations on a National Holiday:</div><div class="stop-detail">🥇 TABERNA AÇOR — R. dos Mercadores 41. Deeply local Azorean atmosphere, traditional dishes, consistently top-rated.<br><br>★ ROTAS DA ILHA VERDE — R. de Pedro Homem 49. Celebrated restaurant, excellent Azorean cuisine, beautiful setting.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJndVrkbUqQwsRJVAwCDqhFLQ" target="_blank">📍 Taberna Açor</a><div class="badges"><span class="badge bc">⚠ Reserve before flying · National Day = very busy</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">~9:00 PM</div><div class="stop-name">Drive home to Rabo de Peixe</div><div class="stop-desc">~30 min drive. Home ~9:30 PM.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank">📍 Home</a></div></div>
+    </div>
+
+    <!-- ── FURNAS ── -->
+    <div class="panel" id="p5">
+      <div class="day-hdr" style="background:#3A2A1A">
+        <div class="eyebrow">Thursday, June 11 · Any weather</div>
+        <div class="title">♨️ Furnas</div>
+        <div class="drive">Depart 9:30 AM · Terra Nostra → Já Se Sabe late lunch → Caldeiras walk</div>
+      </div>
+      <div class="book"><div class="book-title">⚠ Must book before you fly</div><div class="book-body">Já Se Sabe: jasesabe.pt · +351 924 289 443 · Request 1:00–1:30 PM · Confirm cozido available · Closed Mondays<br>Terra Nostra: parqueterranostra.com · €17/adult · Opens 10:30 AM · Bring dark swimwear</div></div>
+      <div class="sec">Morning — Terra Nostra</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy)"></div><div class="stop-body"><div class="stop-time">9:30 AM · Depart</div><div class="stop-name">Depart Rabo de Peixe — south coast route</div><div class="stop-desc">Drive south then east along the scenic south coast. ~60 min to Furnas.</div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">10:30 AM · 2 hours</div><div class="stop-name">Parque Terra Nostra — Arrive at Opening</div><div class="stop-desc">12-hectare botanical garden + iron-rich thermal pool at 40°C. €17/adult. Garden paths flat and wide — The Golden Girls stroll comfortably while Phil, Deb &amp; Jessie soak. 600+ camellias, ginkgo forest, bamboo, koi ponds.</div><div class="stop-detail">⚠ BRING DARK SWIMWEAR — iron water stains permanently. Light swimwear will be ruined.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJDTWRhkUgXQsRH2Ivii7cgVY" target="_blank">📍 Terra Nostra Park</a><div class="badges"><span class="badge bc">⚠ Dark swimwear essential · €17/adult</span><span class="badge bg">Garden flat for The Golden Girls</span></div></div></div>
+      <div class="sec">Midday — Cozido Late Lunch ★</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--gold)"></div><div class="stop-body"><div class="stop-time">1:00–1:30 PM · 90 min</div><div class="stop-name">Cozido das Furnas at Já Se Sabe</div><div class="stop-desc">Best smaller, more intimate cozido in Furnas. 4.5 TripAdvisor. €15–20/person. One portion easily feeds two. Pork, beef, chicken, chouriço, blood sausage, vegetables — 6+ hours volcanic steam.</div><div class="stop-detail">Also excellent: feijoada, tuna steak, artisan cheese board, pineapple mousse. Largo das 3 Bicas nº5.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJncoZEOUhXQsR7R40t8IEe80" target="_blank">📍 Já Se Sabe</a><div class="badges"><span class="badge bc">⚠ jasesabe.pt · +351 924 289 443 · Confirm cozido</span><span class="badge bo">€15–20pp · 1 portion feeds 2</span></div></div></div>
+      <div class="sec">Afternoon — Caldeiras Walk</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy-mid)"></div><div class="stop-body"><div class="stop-time">2:30 PM · 45 min</div><div class="stop-name">Post-Lunch Stroll at Furnas Caldeiras</div><div class="stop-desc">Bubbling volcanic steam vents along a flat paved path. Fascinating and atmospheric even without the pots. All ages — The Golden Girls can do the whole loop. A great digestive walk.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJjxlMLTMhXQsR0pWKcES95rw" target="_blank">📍 Furnas Caldeiras</a><div class="badges"><span class="badge bt">Flat paved path · All ages</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">3:20 PM · Optional</div><div class="stop-name">Miradouro do Pico do Ferro</div><div class="stop-desc">Best view of Furnas Lake from above. Short drive, 5-min flat walk from parking. All ages. Optional if there's energy.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJPaopYPYgXQsR4St_AScjujE" target="_blank">📍 Pico do Ferro</a><div class="badges"><span class="badge bt">Optional · All ages</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">~4:35 PM</div><div class="stop-name">Arrive home — Canadá dos Mingachos 3</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank">📍 Home</a></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy-mid)"></div><div class="stop-body"><div class="stop-time">Optional Evening</div><div class="stop-name">Poça da Dona Beija — Thermal Pools</div><div class="stop-desc">Six open-air pools. Open 8:30 AM–11 PM. Strict timed entry, no refunds. Phil, Deb &amp; Jessie — return after dropping The Golden Girls home.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJl3T_1E8gXQsRd2tDf71HffU" target="_blank">📍 Poça da Dona Beija</a><div class="badges"><span class="badge bc">⚠ pocadonabeija.pt · Until 11 PM</span></div></div></div>
+    </div>
+
+    <!-- ── WEST SIDE ── -->
+    <div class="panel" id="p6">
+      <div class="day-hdr" style="background:#1A4A5C">
+        <div class="eyebrow">Mon Jun 8 OR Fri Jun 12 · Clear day best</div>
+        <div class="title">🌋 West Side</div>
+        <div class="drive">Depart 8:30 AM · Ends at Pedras Negras + Poços de São Vicente swim</div>
+      </div>
+      <div class="tip"><strong>Check spotazores.com first</strong>Fog fills the crater completely. If socked in, swap to the Hike Day. Often clears by 10 AM — wait it out. Also check the Poços de São Vicente webcam for afternoon conditions.</div>
+      <div class="sec">Morning — Viewpoints (Pedras Negras saved for afternoon light)</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy)"></div><div class="stop-body"><div class="stop-time">8:30 AM · Depart</div><div class="stop-name">Depart — Drive West Along North Coast</div><div class="stop-desc">Passing Capelas and São Vicente — Pedras Negras is saved for the end of the day when the afternoon light is far more dramatic facing north.</div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy-mid)"></div><div class="stop-body"><div class="stop-time">9:15 AM · 25 min</div><div class="stop-name">Miradouro do Pico do Carvão</div><div class="stop-desc">671m elevation. Panoramic views of volcanic cones and both coastlines from one spot. Windy — bring jackets. All ages accessible from car park.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJpYyI08otQwsRm-S7fOdkiCc" target="_blank">📍 Pico do Carvão</a><div class="badges"><span class="badge bc">Windy — jackets essential</span><span class="badge bt">All ages from car park</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy-mid)"></div><div class="stop-body"><div class="stop-time">10:00 AM · 35 min</div><div class="stop-name">Boca do Inferno + Lagoa do Canário</div><div class="stop-desc">360° crater panorama. Walking distance from car park TBC — verify before going.</div><div class="stop-detail">Lagoa do Canário (the "Snapchat Lake") is a 5-min walk from the same car park. Almost everyone misses it — don't. It's right there and free.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJD22XHQAvQwsRWr4_1LHWVkY" target="_blank">📍 Boca do Inferno</a><div class="badges"><span class="badge bc">⚠ Walking distance TBC</span><span class="badge bt">Lagoa do Canário 5 min from car park</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--navy-mid)"></div><div class="stop-body"><div class="stop-time">10:40 AM · 30 min</div><div class="stop-name">Vista do Rei + Monte Palace Ruins</div><div class="stop-desc">The iconic twin blue/green lake postcard shot. ⚠ Strict 20-min parking limit. Food truck at car park.</div><div class="stop-detail">Monte Palace ruins: 2-min walk from car park — abandoned grand hotel on the crater rim. Eerie, photogenic, atmospheric. Don't skip this combination stop.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJc_4zOTAuQwsRxpkemDY1UhU" target="_blank">📍 Vista do Rei</a><div class="badges"><span class="badge bc">⚠ 20-min parking limit</span><span class="badge bt">Monte Palace ruins 2 min walk</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">11:15 AM · 10 min</div><div class="stop-name">Miradouro do Cerrado das Freiras</div><div class="stop-desc">Bridge-between-the-lakes photo stop on the descent. Quick 5-min stop.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJseWjDx4uQwsRmJ--o5_VzCc" target="_blank">📍 Cerrado das Freiras</a></div></div>
+      <div class="sec">Midday — Sete Cidades Village &amp; Lunch</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--gold)"></div><div class="stop-body"><div class="stop-time">11:30 AM · 30 min</div><div class="stop-name">Sete Cidades Village — Split Activity</div><div class="stop-desc">Jessie: kayak or SUP on the lake. The Golden Girls: café by the lake + Igreja das Vitórias church (flat, right by café).</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJY01Kkc4xQwsRXs_iDMSjGOU" target="_blank">📍 Sete Cidades</a><div class="badges"><span class="badge bg">Kayak for Jessie</span><span class="badge bo">Café for The Golden Girls</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--gold)"></div><div class="stop-body"><div class="stop-time">12:00 PM · 90 min</div><div class="stop-name">Lunch in Sete Cidades Village</div><div class="stop-desc">Local restaurants — grilled fish, regional stew. Reserve the day before — fills at noon in June.</div><div class="badges"><span class="badge bc">⚠ Reserve ahead · Fills at noon in June</span></div></div></div>
+      <div class="sec">Afternoon — Mosteiros &amp; North Coast Finish</div>
+      <div class="stop"><div class="stop-bar" style="background:#1A4A5C"></div><div class="stop-body"><div class="stop-time">2:05 PM · 30 min</div><div class="stop-name">Mosteiros Coastal Village</div><div class="stop-desc">Dramatic black volcanic rocks meeting the sea. Flat sea wall walk — all ages.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ2xWu-PYwQwsRCzGkXvL2P-o" target="_blank">📍 Mosteiros</a><div class="badges"><span class="badge bt">Flat coastal path · All ages</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:#1A4A5C"></div><div class="stop-body"><div class="stop-time">3:10 PM · 20 min</div><div class="stop-name">Miradouro das Pedras Negras — Elephant Rock</div><div class="stop-desc">The famous volcanic cliff eroded into an elephant's trunk reaching into the ocean. Saved for the afternoon when the light comes from behind you — far more dramatic than morning. Right next to Poços de São Vicente.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJSVuyENcsQwsRzou30RM_M7k" target="_blank">📍 Pedras Negras</a><div class="badges"><span class="badge bt">Afternoon light is superb</span><span class="badge bo">The Golden Girls: flat car park viewing</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">3:30 PM · ~75 min</div><div class="stop-name">Poços de São Vicente — Natural Seawater Pools</div><div class="stop-desc">Large volcanic rock pools enclosed by basalt walls — calm inside even when the sea is rough. Crystal clear water with fish visible at the sandy bottom. Coastal road access with picnic tables and a café nearby. Right next to Pedras Negras.</div><div class="stop-detail">⚠ Area adapted for visitors with reduced mobility — The Golden Girls may be able to enjoy the pools too. Check sea conditions on the spotazores.com webcam before leaving home.</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.8056,-25.7297" target="_blank">📍 Poços de São Vicente</a><div class="badges"><span class="badge bg">Adapted for reduced mobility</span><span class="badge bt">Café nearby · Picnic tables</span><span class="badge bn">Webcam: spotazores.com</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">5:25 PM</div><div class="stop-name">Arrive home — Canadá dos Mingachos 3</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank">📍 Home</a></div></div>
+      <div class="tip green"><strong>Poços de São Vicente tip</strong>Check spotazores.com webcam before committing — on rough days there can be some movement despite the rock barrier. The smaller man-made pool nearby is calmer and better for less confident swimmers. Lifeguards on duty in summer.</div>
+    </div>
+
+    <!-- ── HIKE DAY ── -->
+    <div class="panel" id="p7">
+      <div class="day-hdr" style="background:#1A3A1A">
+        <div class="eyebrow">Mon Jun 8 OR Fri Jun 12 · Phil, Deb &amp; Jessie only</div>
+        <div class="title">🥾 Hike Day — Janela do Inferno</div>
+        <div class="drive">The Golden Girls rest at home · Depart 8:30 AM · Back by ~1:50 PM</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-v">7.5 km</div><div class="stat-l">Loop</div></div>
+        <div class="stat"><div class="stat-v">269 m</div><div class="stat-l">Gain</div></div>
+        <div class="stat"><div class="stat-v">2–2.5 hr</div><div class="stat-l">Hiking</div></div>
+      </div>
+      <div class="tip"><strong>The Golden Girls</strong>Perfect slow morning at home. The fishing port is a 5-min walk — the harbour café is lovely for watching the boats over coffee.</div>
+      <div class="tip warn"><strong>Download PRC37 SMI OFFLINE before leaving</strong>No phone signal on trail. AllTrails: search PRC37 SMI and download offline. Walk counterclockwise. Official yellow/red blazes throughout.</div>
+      <div class="sec">The Day — Step by Step</div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">8:30 AM · Depart</div><div class="stop-name">Depart Rabo de Peixe</div><div class="stop-desc">35-min drive to Remédios picnic area trailhead.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank">📍 Home</a></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">9:05 AM · Arrive</div><div class="stop-name">Remédios Trailhead</div><div class="stop-desc">Food truck for coffee and breakfast. Free parking and toilets on site. Fuel up before heading in.</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJdQyZ4NspXQsReD5DiiMU85k" target="_blank">📍 Trailhead</a><div class="badges"><span class="badge bg">Food truck · Free parking · Toilets</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">9:15 AM · 30 min</div><div class="stop-name">Trail Begins — Farmland Section</div><div class="stop-desc">Cow pastures with views toward the south coast. Walk counterclockwise from the start.</div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">9:45 AM · 30 min</div><div class="stop-name">Forest Transition &amp; Aqueduct Section</div><div class="stop-desc">Sudden shift to dense canopy. Water everywhere, moss on everything. Feet will get wet — waterproof boots are essential here.</div><div class="badges"><span class="badge bc">Waterproof boots essential · Feet WILL get wet</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--coral)"></div><div class="stop-body"><div class="stop-time">10:15 AM · 30 min</div><div class="stop-name">⚠ THE TUNNELS — Headlamp Non-Negotiable</div><div class="stop-desc">Four ancient dark aqueduct tunnels — completely walkable but completely dark. A headlamp is not optional. Do not enter without one.</div><div class="badges"><span class="badge bc">⚠ HEADLAMP NON-NEGOTIABLE</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">10:45 AM · 30 min</div><div class="stop-name">Janela do Inferno — Window to Hell</div><div class="stop-desc">Vertical rock face with water bursting from a cavity in the rock. Crystal clear lagoon at the base with tiny newts. Sit, eat a snack, take it all in. The destination — worth every step.</div><div class="badges"><span class="badge bg">The destination · Worth every step</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--green)"></div><div class="stop-body"><div class="stop-time">11:15 AM · 45 min</div><div class="stop-name">Return Loop — Back Through the Aqueducts</div><div class="stop-desc">Retrace back through tunnels and forest to Remédios trailhead. Change socks at the car.</div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--gold)"></div><div class="stop-body"><div class="stop-time">12:25 PM · 60 min</div><div class="stop-name">Lunch in Vila Franca do Campo</div><div class="stop-desc">Good local seafood on the south coast waterfront. Casual, inexpensive, excellent. No reservation needed.</div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=37.7144246,-25.4334365" target="_blank">📍 Vila Franca do Campo</a><div class="badges"><span class="badge bg">No reservation needed</span></div></div></div>
+      <div class="stop"><div class="stop-bar" style="background:var(--teal)"></div><div class="stop-body"><div class="stop-time">1:50 PM</div><div class="stop-name">Arrive home — back with The Golden Girls</div><a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJYTZRhDjUXAsRDypSRLBCYH4" target="_blank">📍 Home</a></div></div>
+      <div class="sec">Pack List</div>
+      <div style="background:var(--white);border-radius:var(--r);border:1px solid var(--sand-dark);padding:4px 12px;margin-bottom:12px">
+        <div class="pack-item"><span class="pack-check">✓</span>Headlamp or flashlight — ESSENTIAL for tunnels. Non-negotiable.</div>
+        <div class="pack-item"><span class="pack-check">✓</span>Waterproof trail shoes or hiking boots — feet WILL get wet.</div>
+        <div class="pack-item"><span class="pack-check">✓</span>Extra socks — the aqueduct section has water.</div>
+        <div class="pack-item"><span class="pack-check">✓</span>Light rain jacket and warm layer — temperature drops in the forest.</div>
+        <div class="pack-item"><span class="pack-check">✓</span>1.5L water each and snacks — no facilities on the trail.</div>
+        <div class="pack-item"><span class="pack-check">✓</span>AllTrails PRC37 SMI downloaded OFFLINE before leaving.</div>
+        <div class="pack-item"><span class="pack-check">✓</span>Sunscreen — for the exposed farmland section at the start.</div>
+      </div>
+    </div>
+
+    <!-- ── TIPS ── -->
+    <div class="panel" id="p8">
+      <div class="sec" style="margin-top:0">⚠ Book Before You Fly</div>
+      <div class="book"><div class="book-title">Quinta dos Sabores — Arrival Dinner · Sat Jun 6</div><div class="book-body">+351 917 003 020 · Request 7:30 PM · Cash only · Closed Mon &amp; Sun · ~€41–53/person</div></div>
+      <div class="book"><div class="book-title">Associação Agrícola — Jessie's Birthday · Tue Jun 9</div><div class="book-body">+351 296 490 001 · Reserve for Tue Jun 9 evening · Mention birthday · Open Tuesdays ✓</div></div>
+      <div class="book"><div class="book-title">Salto do Cabrito Canyoning · Tue Jun 9 · 9:00 AM</div><div class="book-body">SPLASH Azores · João &amp; Gonçalo · ALREADY BOOKED — confirm details</div></div>
+      <div class="book"><div class="book-title">Caldeira Velha · Tue Jun 9 · 2:30 PM</div><div class="book-body">caldeiravelhatickets.com · 2:30 PM timed slot · Dark swimwear essential · €10/adult</div></div>
+      <div class="book"><div class="book-title">Já Se Sabe — Furnas Cozido · Thu Jun 11</div><div class="book-body">jasesabe.pt · +351 924 289 443 · Request 1:00–1:30 PM · Confirm cozido available · Closed Mondays</div></div>
+      <div class="book"><div class="book-title">Terra Nostra Park · Thu Jun 11</div><div class="book-body">parqueterranostra.com · €17/adult · Opens 10:30 AM · Dark swimwear essential</div></div>
+      <div class="book"><div class="book-title">Tuk Tuk — Ponta Delgada · Wed Jun 10</div><div class="book-body">Nicolau: +351 912 805 464 · Private for 5, June 10 National Day · ~€58/adult</div></div>
+      <div class="book"><div class="book-title">Dinner PDL · Wed Jun 10</div><div class="book-body">Taberna Açor: +351 296 629 084  |  Rotas da Ilha Verde: +351 296 628 560 · Both open Wednesday · National Day = book ahead</div></div>
+      <div class="book"><div class="book-title">Poça da Dona Beija (optional) · Thu Jun 11 evening</div><div class="book-body">pocadonabeija.pt · Timed entry, no refunds · Open until 11 PM</div></div>
+      <div class="sec">Dinner Near Home — Rabo de Peixe</div>
+      <div class="guide"><div class="guide-stars">★★★★★  4.7/5 · Best meal of the week for many visitors</div><div class="guide-name">★ Quinta dos Sabores (PRIMARY)</div><div class="guide-body">Farm-to-table tasting menu, 5–6 courses, family vineyard wines, peacock gardens. Ring bell on left to enter. CLOSED Mon &amp; Sun. Cash only. Book well ahead. Rua Caminho da Selada 10.</div><div class="guide-contact">+351 917 003 020 · ~€41–53/person · Opens 7:30 PM</div></div>
+      <div class="guide"><div class="guide-stars">★★★★☆  4.6 Google · 13,600 reviews</div><div class="guide-name">Associação Agrícola — Jessie's Birthday venue</div><div class="guide-body">Best Azorean beef steak on the island. Farmers' cooperative. Open 7 days noon–10 PM. ~5 min drive from home. Consider the Tomahawk.</div><div class="guide-contact">+351 296 490 001 · Mid-range</div></div>
+      <div class="guide"><div class="guide-stars">★★★★☆  4.6 Google</div><div class="guide-name">Restaurante O Pescador</div><div class="guide-body">Fresh local seafood. Mon/Wed–Sat 12–3 PM &amp; 6–10 PM · Sun 12–4 PM. ⚠ CLOSED TUESDAYS.</div><div class="guide-contact">+351 925 105 405 · Mid-range</div></div>
+      <div class="sec">Practical Tips</div>
+      <div class="tip"><strong>💳 Cards &amp; Cash</strong>Cards at hotels, car rental, larger restaurants, supermarkets. Carry €200–300 cash for small eateries, bars, Mercado, food trucks. Quinta dos Sabores: cash only. ATM: Multibanco only — never Euronet. Always choose Euros, not Canadian dollars.</div>
+      <div class="tip"><strong>👙 Dark swimwear essential</strong>Terra Nostra (Jun 11) and Caldeira Velha (Jun 9) — iron-rich water permanently stains light swimwear. Pack two sets of old dark suits.</div>
+      <div class="tip"><strong>🍞 Bread basket warning</strong>Restaurants bring bread/olives/cheese unordered — if you eat it, you're charged. Say "não obrigado" if you don't want it.</div>
+      <div class="tip"><strong>🚐 Minivan strategy</strong>Pull to every entrance first, let The Golden Girls out, then park. Built into every itinerary.</div>
+      <div class="tip"><strong>🌡️ June weather</strong>18–21°C average. Occasional showers even on sunny days — keep a rain jacket in the van. Hydrangeas in full bloom.</div>
+      <div class="tip"><strong>📱 spotazores.com</strong>Live webcams at all major viewpoints including Poços de São Vicente. Check every morning before deciding which itinerary to run.</div>
+      <div class="tip"><strong>☀️ Sundays</strong>Pingo Doce open 8:30 AM–9 PM. Padaria Familiar open 7 AM–noon. All restaurants open.</div>
+      <div class="sec">Tour Guides</div>
+      <div class="guide"><div class="guide-stars">★★★★★</div><div class="guide-name">Flávio Ponte — São Miguel Exclusive Tours</div><div class="guide-body">Per vehicle — great value for 5. Mixed-age group specialist.</div><div class="guide-contact">saomiguelexclusivetours.com</div></div>
+      <div class="guide"><div class="guide-stars">★★★★★</div><div class="guide-name">João — Pure Azores</div><div class="guide-body">Most mentioned guide on the island. Warm, knowledgeable, great with families.</div><div class="guide-contact">pureazores.com</div></div>
+      <div class="guide"><div class="guide-stars">★★★★★</div><div class="guide-name">Filipe — Azores By Locals</div><div class="guide-body">Private Jeep &amp; van options. Weather-adaptive routing.</div><div class="guide-contact">azoresbylocals.com</div></div>
+    </div>
+
+    <!-- ── MORE ── -->
+    <div class="panel" id="p9">
+      <div class="day-hdr" style="background:var(--navy)">
+        <div class="eyebrow">Ideas &amp; Alternatives</div>
+        <div class="title">🌟 More to Consider</div>
+        <div class="drive">Northeast highlights · Active options · Whale watching</div>
+      </div>
+      <div class="sec">★ Northeast — Great for Exploring</div>
+      <div class="tip"><strong>These make a great full day together</strong>Gorreana → Santa Iria → Caldeirões → Nordeste → Sossego → Madrugada → Arnel. All on the eastern tip of the island.</div>
+      <div class="guide"><div class="guide-name">Gorreana Tea Factory</div><div class="guide-body">Europe's oldest tea plantation (1883). Free entry, tour &amp; tasting. Opens 8 AM weekdays, 9 AM weekends. Flat, accessible for all ages.</div><div class="guide-contact">Free · Flat · All ages</div></div>
+      <div class="guide"><div class="guide-name">Miradouro de Santa Iria</div><div class="guide-body">North coast clifftop panoramas — one of the best views on the island. 5-min flat walk from parking. All ages.</div><div class="guide-contact">5-min walk · All ages</div></div>
+      <div class="guide"><div class="guide-name">Parque Natural Ribeira dos Caldeirões</div><div class="guide-body">River canyon, waterfalls, stone mills, Macaronesian flora. Flat main path for The Golden Girls.</div><div class="guide-contact">Flat for The Golden Girls</div></div>
+      <div class="guide"><div class="guide-name">Nordeste Village &amp; Lunch</div><div class="guide-body">Flat village. Igreja de São Jorge, Ponte dos 7 Arcos (1883). Fresh grilled fish — no reservation needed.</div><div class="guide-contact">Flat village · All ages · No reservation</div></div>
+      <div class="guide"><div class="guide-name">Ponta do Sossego + Madrugada + Arnel</div><div class="guide-body">Sossego: 13,000 m² flower gardens, drive to viewpoint edge, all ages. Madrugada: gardens, picnic, all ages. Arnel (1876 lighthouse): Phil/Deb/Jessie descend; The Golden Girls at upper Miradouro.</div><div class="guide-contact">Sossego &amp; Madrugada: all ages · Arnel: active descent</div></div>
+      <div class="sec">For Everyone — Accessible</div>
+      <div class="guide"><div class="guide-name">Furnas Lake Walk</div><div class="guide-body">Flat 2-hour loop. Chapel of Nossa Senhora das Vitórias, caldeiras, forest. The Golden Girls can do the whole loop. Add to Furnas day.</div><div class="guide-contact">Flat loop · All ages · Add to Furnas day</div></div>
+      <div class="guide"><div class="guide-name">Caloura Natural Pool</div><div class="guide-body">Sheltered south coast ocean pool. Café sits above — perfect for The Golden Girls while active group swims.</div><div class="guide-contact">Café for The Golden Girls · Active group swims</div></div>
+      <div class="guide"><div class="guide-name">Furnas Lake by Rowboat</div><div class="guide-body">Gentle paddle to the lakeside caldeiras and chapel. No physical demands. Great post-cozido option.</div><div class="guide-contact">All ages · Very gentle</div></div>
+      <div class="sec">Active — Phil, Deb &amp; Jessie</div>
+      <div class="guide"><div class="guide-name">Ilhéu de Vila Franca do Campo</div><div class="guide-body">Sunken volcanic crater swimming pool 500m off the south coast. ⚠ Confirm 2026 bathing access before booking — inner lagoon was closed in 2025. 400 visitors/day limit.</div><div class="guide-contact">⚠ Confirm 2026 access · Book early</div></div>
+      <div class="guide"><div class="guide-name">Lagoa do Congro — Hidden Lake</div><div class="guide-body">Hidden vivid-green crater lake, 40-min forest descent. Almost unknown to tourists. Remarkable silence. 2–3 hours. The Golden Girls wait in Vila Franca village.</div><div class="guide-contact">Medium difficulty · 2–3 hours</div></div>
+      <div class="guide"><div class="guide-name">Swim with Wild Dolphins</div><div class="guide-body">Small group (max 8) entering the water with wild dolphins spotted by marine biologists. Life-changing. ~2.5 hours. Futurismo or Terra Azul.</div><div class="guide-contact">~€175/person · Book ahead</div></div>
+      <div class="sec">🐋 Whale Watching</div>
+      <div class="tip gold"><strong>Futurismo is a 5-minute walk from your house</strong>Clube Naval de Rabo de Peixe. The north coast is an official Sperm Whale Sanctuary — whales swim closest to shore here. 98% sighting rate. June is prime season. Catamaran option available for The Golden Girls.</div>
+      <div class="guide"><div class="guide-stars">★★★★★  4.8 · YOUR DOORSTEP</div><div class="guide-name">🥇 Futurismo — Rabo de Peixe</div><div class="guide-body">Founded 1990. Marine biologists on every tour. Max 16, small and personal. 3 hours. 98% success rate. Free rebooking if no cetacean sighting. Catamaran option — better for The Golden Girls.</div><div class="guide-contact">futurismo.pt · +351 967 805 101 · ~€68–82/person · 8:30 AM</div></div>
+      <div class="guide"><div class="guide-stars">★★★★★  TripAdvisor #1</div><div class="guide-name">Terra Azul — Vila Franca do Campo</div><div class="guide-body">Marine biologists. Zodiac max 12. 98% sighting rate. Average 3 species per tour. Also offers Swim with Dolphins.</div><div class="guide-contact">azoreswhalewatch.com · +351 913 453 030 · ~€65–75/person</div></div>
+      <div class="guide"><div class="guide-stars">★★★★☆  4.7 GYG</div><div class="guide-name">OceanEye Azores — Vila Franca</div><div class="guide-body">Zodiac RIB, max 12. 4-hour tours. Free rebooking if no animals seen.</div><div class="guide-contact">oceaneye.pt · ~€68/person</div></div>
+      <div class="book"><div class="book-title">⚠ Book whale watching before you fly</div><div class="book-body">June is peak season — zodiac tours sell out. Futurismo Rabo de Peixe: futurismo.pt · +351 967 805 101 · Ask for North Coast departure · Confirm catamaran availability for The Golden Girls</div></div>
+    </div>
+
+  </div><!-- /panels -->
+</div><!-- /app -->
 </body>
 </html>
